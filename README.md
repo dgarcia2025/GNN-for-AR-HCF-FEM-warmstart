@@ -9,16 +9,16 @@ Official repository of parametric geometries, CAD cross-sections, multi-relation
 Full-vector Finite Element Method (FEM) modal analysis of Anti-Resonant Hollow-Core Fibers (AR-HCFs) is computationally expensive and sensitive to the initial effective index guess ($n_{\text{guess}}$) supplied to shift-and-invert Krylov/Arnoldi eigensolvers. Because AR-HCF topologies vary widely in rotational symmetry (4- to 9-fold), tube nesting depth, and solid silica rod placement, fixed-length tabular surrogates cannot transfer across fiber geometries.
 
 This repository provides **ARHCFGraphNet**, a topology-agnostic, physics-informed multi-relational Graph Neural Network (GNN) that encodes arbitrary parametric AR-HCF cross-sections into physical graphs (21 scale-invariant node features, 10 directed edge features across four relation types, and 16 universal global features including $360^\circ$ azimuthal ray-casting invariants) to jointly predict:
-- Fundamental-mode ($\text{LP}_{01}$) confinement loss ($\log_{10}\text{CL}$) across both orthogonal polarizations.
-- First-iteration effective indices $\text{Re}(n_{\text{eff}})$ and eigensolver shifts $\sigma = -(k_0 n_{\text{eff}})^2$ for both $\text{LP}_{01}$ and $\text{LP}_{11}$ modes, anchored to an azimuthal $L^{-3}$ harmonic-mean boundary prior ($r_{\text{hm3}}$) and Marcatili–Vincetti Bessel-root scaling.
+- Fundamental-mode ($`\mathrm{LP}_{01}`$) confinement loss ($\log_{10}\text{CL}$) across both orthogonal polarizations.
+- First-iteration effective indices $\text{Re}(n_{\text{eff}})$ and eigensolver shifts $\sigma = -(k_0 n_{\text{eff}})^2$ for both $`\mathrm{LP}_{01}`$ and $`\mathrm{LP}_{11}`$ modes, anchored to an azimuthal $L^{-3}$ harmonic-mean boundary prior ($r_{\text{hm3}}$) and Marcatili–Vincetti Bessel-root scaling.
 
 ### Key Paper Highlights
 
 | Benchmark / Metric | Result |
 | :--- | :--- |
 | **Dataset Snapshot** | 20 parametric AR-HCF topologies (13 active, 7 pending); 18,452 logged FEM runs (830.6 compute hours); 13,004 unique valid evaluations |
-| **General GNN (Seen Topologies Test)** | $\log_{10}(\text{CL})$ MAE = **0.243** ($R^2 = 0.940$, $r = 0.970$); $\text{LP}_{01}$ $n_{\text{eff}}$ error reduced **82.2x** ($1.45 \times 10^{-6}$ MAE); $\text{LP}_{11}$ reduced **135.6x** |
-| **General GNN (Zero-Shot Unseen: `Design_10`, `Design_13`)** | $\text{LP}_{01}$ $n_{\text{eff}}$ error reduced **34.5x** ($3.25 \times 10^{-6}$ MAE, $R^2 = 0.9988$); $`\mathrm{LP}_{11}`$ reduced **42.3x**; $\log_{10}(\text{CL})$ rank correlation $r = 0.748$ |
+| **General GNN (Seen Topologies Test)** | $\log_{10}(\text{CL})$ MAE = **0.243** ($R^2 = 0.940$, $r = 0.970$); $`\mathrm{LP}_{01}`$ $n_{\text{eff}}$ error reduced **82.2x** ($1.45 \times 10^{-6}$ MAE); $\text{LP}_{11}$ reduced **135.6x** |
+| **General GNN (Zero-Shot Unseen: `Design_10`, `Design_13`)** | $`\mathrm{LP}_{01}`$ $n_{\text{eff}}$ error reduced **34.5x** ($3.25 \times 10^{-6}$ MAE, $R^2 = 0.9988$); $`\mathrm{LP}_{11}`$ reduced **42.3x**; $\log_{10}(\text{CL})$ rank correlation $r = 0.748$ |
 | **Closed-Loop NGSolve FEM Speedup ($N=200$, $k=2$, $\text{ncv}=8$)** | **100%** first-attempt $\text{LP}_{01}$ verification; **2.35×–2.59×** paired eigensolve speedup (**4.41×–5.95×** vs. production $k=3$); **54.8%–56.6%** total end-to-end runtime reduction with machine-precision fidelity ($\max|\Delta n_{\text{eff}}| = 2.22 \times 10^{-16}$) |
 
 ---
