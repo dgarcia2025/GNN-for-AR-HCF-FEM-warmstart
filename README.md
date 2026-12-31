@@ -18,7 +18,7 @@ This repository provides **ARHCFGraphNet**, a topology-agnostic, physics-informe
 | :--- | :--- |
 | **Dataset Snapshot** | 20 parametric AR-HCF topologies (13 active, 7 pending); 18,452 logged FEM runs (830.6 compute hours); 13,004 unique valid evaluations |
 | **General GNN (Seen Topologies Test)** | $\log_{10}(\text{CL})$ MAE = **0.243** ($R^2 = 0.940$, $r = 0.970$); $\text{LP}_{01}$ $n_{\text{eff}}$ error reduced **82.2x** ($1.45 \times 10^{-6}$ MAE); $\text{LP}_{11}$ reduced **135.6x** |
-| **General GNN (Zero-Shot Unseen: `Design_10`, `Design_13`)** | $\text{LP}_{01}$ $n_{\text{eff}}$ error reduced **34.5x** ($3.25 \times 10^{-6}$ MAE, $R^2 = 0.9988$); $\text{LP}_{11}$ reduced **42.3x**; $\log_{10}(\text{CL})$ rank correlation $r = 0.748$ |
+| **General GNN (Zero-Shot Unseen: `Design_10`, `Design_13`)** | $\text{LP}_{01}$ $n_{\text{eff}}$ error reduced **34.5x** ($3.25 \times 10^{-6}$ MAE, $R^2 = 0.9988$); $`\mathrm{LP}_{11}`$ reduced **42.3x**; $\log_{10}(\text{CL})$ rank correlation $r = 0.748$ |
 | **Closed-Loop NGSolve FEM Speedup ($N=200$, $k=2$, $\text{ncv}=8$)** | **100%** first-attempt $\text{LP}_{01}$ verification; **2.35×–2.59×** paired eigensolve speedup (**4.41×–5.95×** vs. production $k=3$); **54.8%–56.6%** total end-to-end runtime reduction with machine-precision fidelity ($\max|\Delta n_{\text{eff}}| = 2.22 \times 10^{-16}$) |
 
 ---
