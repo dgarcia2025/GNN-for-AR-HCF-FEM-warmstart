@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "name": "Design 19: Nonagonal C3v Tri-Periodic Trident Crown AR-HCF",
+  "description": "9-tube C3v tri-periodic cladding consisting of 3 double-nested rod-flanked anchor tubes, 6 azimuthally clustered flanking tubes containing mirror-tilted nested capillaries, and 3 deep-bay jacket rods.",
+  "patent_novelty_rationale": "Introduces a C3v tri-periodic 9-tube trident motif with non-uniform azimuthal clustering (phi_b) and mirror-tilted nested capillaries (+/-gamma_b) paired with rod-flanked double-nested anchors.",
+  "min_core_radius": 11.0,
+  "min_clearance": 0.25,
+  "contact_angle_range": [
+    30.0,
+    100.0
+  ],
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core": {
+      "value": 20.0,
+      "bounds": [
+        14.0,
+        27.0
+      ],
+      "description": "Inscribed core radius from primary A tubes (um)"
+    },
+    "r_a": {
+      "value": 14.5,
+      "bounds": [
+        10.5,
+        19.5
+      ],
+      "description": "Primary trident anchor tube outer radius (um)"
+    },
+    "t_a": {
+      "value": 1.24,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Primary anchor tube wall (um)"
+    },
+    "theta_a": {
+      "value": 34.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Primary anchor glued angle on jacket (deg)"
+    },
+    "r_an1": {
+      "value": 7.4,
+      "bounds": [
+        4.8,
+        11.2
+      ],
+      "description": "Anchor 1st nested tube outer radius (um)"
+    },
+    "t_an1": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Anchor 1st nested tube wall (um)"
+    },
+    "theta_an1": {
+      "value": 36.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Anchor 1st nested glued angle (deg)"
+    },
+    "r_an2": {
+      "value": 3.2,
+      "bounds": [
+        2.0,
+        5.5
+      ],
+      "description": "Anchor 2nd nested tube outer radius (um)"
+    },
+    "t_an2": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Anchor 2nd nested tube wall (um)"
+    },
+    "theta_an2": {
+      "value": 40.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Anchor 2nd nested glued angle (deg)"
+    },
+    "r_arod": {
+      "value": 1.7,
+      "bounds": [
+        0.7,
+        3.4
+      ],
+      "description": "Anchor internal flank solid rod radius (um)"
+    },
+    "theta_arod": {
+      "value": 42.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Anchor flank rod glued angle (deg)"
+    },
+    "alpha_arod": {
+      "value": 96.0,
+      "bounds": [
+        68.0,
+        138.0
+      ],
+      "description": "Anchor flank rod azimuth offset (deg)"
+    },
+    "r_b": {
+      "value": 9.2,
+      "bounds": [
+        6.2,
+        13.0
+      ],
+      "description": "Flanking B-pair tube outer radius (um)"
+    },
+    "t_b": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Flanking B-pair tube wall (um)"
+    },
+    "theta_b": {
+      "value": 36.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Flanking B-pair glued angle on jacket (deg)"
+    },
+    "phi_b": {
+      "value": 40.0,
+      "bounds": [
+        33.0,
+        46.0
+      ],
+      "description": "Azimuthal spacing of B-pair from A-anchor (deg)"
+    },
+    "r_bn": {
+      "value": 4.2,
+      "bounds": [
+        2.2,
+        7.0
+      ],
+      "description": "Mirror-tilted nested tube inside B-pair (um)"
+    },
+    "t_bn": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Mirror-tilted nested tube wall (um)"
+    },
+    "theta_bn": {
+      "value": 38.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Mirror-tilted nested glued angle (deg)"
+    },
+    "gamma_b": {
+      "value": 32.0,
+      "bounds": [
+        -65.0,
+        65.0
+      ],
+      "description": "Mirror-symmetric azimuth tilt of B-nested tube (deg)"
+    },
+    "r_bay": {
+      "value": 3.2,
+      "bounds": [
+        0.7,
+        6.0
+      ],
+      "description": "Deep-bay interstitial jacket solid rod radius (um)"
+    }
+  },
+  "derived": {
+    "r_a_in": "r_a - t_a",
+    "r_an1_in": "r_an1 - t_an1",
+    "r_b_in": "r_b - t_b",
+    "d_a": "r_core + r_a",
+    "r_jacket": "sqrt((d_a)**2 + (r_a)**2 + 2.0 * (d_a) * (r_a) * cos(radians(0.5 * (theta_a))))",
+    "d_an1": "sqrt((r_a_in)**2 - ((r_an1) * sin(radians(0.5 * (theta_an1))))**2) - (r_an1) * cos(radians(0.5 * (theta_an1)))",
+    "d_an2": "sqrt((r_an1_in)**2 - ((r_an2) * sin(radians(0.5 * (theta_an2))))**2) - (r_an2) * cos(radians(0.5 * (theta_an2)))",
+    "d_arod": "sqrt((r_a_in)**2 - ((r_arod) * sin(radians(0.5 * (theta_arod))))**2) - (r_arod) * cos(radians(0.5 * (theta_arod)))",
+    "d_b": "sqrt((r_jacket)**2 - ((r_b) * sin(radians(0.5 * (theta_b))))**2) - (r_b) * cos(radians(0.5 * (theta_b)))",
+    "d_bn": "sqrt((r_b_in)**2 - ((r_bn) * sin(radians(0.5 * (theta_bn))))**2) - (r_bn) * cos(radians(0.5 * (theta_bn)))",
+    "d_bay": "sqrt((r_jacket)**2 - ((r_bay) * sin(radians(0.5 * (theta_arod))))**2) - (r_bay) * cos(radians(0.5 * (theta_arod)))"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "anchor",
+      "kind": "tube",
+      "repeat": {
+        "count": 3,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_a",
+        "angle_deg": "120.0 * k"
+      },
+      "outer_radius": "r_a",
+      "wall": "t_a",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "an1",
+          "kind": "tube",
+          "position": {
+            "radius": "d_an1",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_an1",
+          "wall": "t_an1",
+          "contacts": [
+            "parent"
+          ],
+          "children": [
+            {
+              "id": "an2",
+              "kind": "tube",
+              "position": {
+                "radius": "d_an2",
+                "angle_deg": "parent_angle_deg"
+              },
+              "outer_radius": "r_an2",
+              "wall": "t_an2",
+              "contacts": [
+                "parent"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arod_pos",
+          "kind": "rod",
+          "position": {
+            "radius": "d_arod",
+            "angle_deg": "parent_angle_deg + alpha_arod"
+          },
+          "radius": "r_arod",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "arod_neg",
+          "kind": "rod",
+          "position": {
+            "radius": "d_arod",
+            "angle_deg": "parent_angle_deg - alpha_arod"
+          },
+          "radius": "r_arod",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flank_pos",
+      "kind": "tube",
+      "repeat": {
+        "count": 3,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_b",
+        "angle_deg": "120.0 * k + phi_b"
+      },
+      "outer_radius": "r_b",
+      "wall": "t_b",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "bn",
+          "kind": "tube",
+          "position": {
+            "radius": "d_bn",
+            "angle_deg": "parent_angle_deg + gamma_b"
+          },
+          "outer_radius": "r_bn",
+          "wall": "t_bn",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flank_neg",
+      "kind": "tube",
+      "repeat": {
+        "count": 3,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_b",
+        "angle_deg": "120.0 * k - phi_b"
+      },
+      "outer_radius": "r_b",
+      "wall": "t_b",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "bn",
+          "kind": "tube",
+          "position": {
+            "radius": "d_bn",
+            "angle_deg": "parent_angle_deg - gamma_b"
+          },
+          "outer_radius": "r_bn",
+          "wall": "t_bn",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bay_rod",
+      "kind": "rod",
+      "repeat": {
+        "count": 3,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_bay",
+        "angle_deg": "120.0 * k + 60.0"
+      },
+      "radius": "r_bay",
+      "contacts": [
+        "jacket"
+      ]
+    }
+  ],
+  "constraints": [],
+  "best_parameters": {
+    "r_core": 20.0,
+    "r_a": 14.5,
+    "t_a": 1.24,
+    "theta_a": 34.0,
+    "r_an1": 7.4,
+    "t_an1": 1.2,
+    "theta_an1": 36.0,
+    "r_an2": 3.2,
+    "t_an2": 1.18,
+    "theta_an2": 40.0,
+    "r_arod": 1.7,
+    "theta_arod": 42.0,
+    "alpha_arod": 96.0,
+    "r_b": 9.2,
+    "t_b": 1.2,
+    "theta_b": 36.0,
+    "phi_b": 40.0,
+    "r_bn": 4.2,
+    "t_bn": 1.18,
+    "theta_bn": 38.0,
+    "gamma_b": 32.0,
+    "r_bay": 3.2
+  },
+  "campaign_state": {
+    "current_stage": "pending",
+    "bayesian_completed": false,
+    "adjoint_completed": false,
+    "bayesian_evaluations": 0,
+    "adjoint_iterations": 0
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "name": "Design 17: Octagonal C4v Tri-Species Crown AR-HCF",
+  "description": "16-element perimeter cladding combining 4 cardinal tripod-nested primary tubes, 4 smaller diagonal twin-ear nested tubes, and 8 angularly tunable flanking jacket rods tucked into the interstitial wedges.",
+  "patent_novelty_rationale": "Alternates 3-tube tripod capillaries with 2-tube V-ear capillaries in a C4v octagonal ring while inserting 8 tunable interstitial jacket rods, creating a tri-species resonant cladding outside existing patent portfolios.",
+  "min_core_radius": 11.0,
+  "min_clearance": 0.25,
+  "contact_angle_range": [
+    30.0,
+    100.0
+  ],
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core": {
+      "value": 20.0,
+      "bounds": [
+        14.0,
+        27.0
+      ],
+      "description": "Inscribed core radius from cardinal tubes (um)"
+    },
+    "r_card": {
+      "value": 13.5,
+      "bounds": [
+        9.5,
+        18.0
+      ],
+      "description": "Cardinal tripod tube outer radius (um)"
+    },
+    "t_card": {
+      "value": 1.24,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Cardinal tripod tube wall (um)"
+    },
+    "theta_card": {
+      "value": 34.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Cardinal tube glued angle on jacket (deg)"
+    },
+    "r_rearc": {
+      "value": 4.2,
+      "bounds": [
+        2.2,
+        7.0
+      ],
+      "description": "Cardinal rear nested tube outer radius (um)"
+    },
+    "t_rearc": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Cardinal rear nested tube wall (um)"
+    },
+    "theta_rearc": {
+      "value": 38.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Cardinal rear nested glued angle (deg)"
+    },
+    "r_wingc": {
+      "value": 3.4,
+      "bounds": [
+        2.0,
+        5.8
+      ],
+      "description": "Cardinal wing nested tube outer radius (um)"
+    },
+    "t_wingc": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Cardinal wing nested tube wall (um)"
+    },
+    "theta_wingc": {
+      "value": 38.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Cardinal wing nested glued angle (deg)"
+    },
+    "alpha_c": {
+      "value": 84.0,
+      "bounds": [
+        58.0,
+        118.0
+      ],
+      "description": "Cardinal wing azimuth offset (deg)"
+    },
+    "r_diag": {
+      "value": 10.0,
+      "bounds": [
+        6.8,
+        14.0
+      ],
+      "description": "Diagonal twin-ear tube outer radius (um)"
+    },
+    "t_diag": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Diagonal twin-ear tube wall (um)"
+    },
+    "theta_diag": {
+      "value": 36.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Diagonal tube glued angle on jacket (deg)"
+    },
+    "r_eard": {
+      "value": 3.0,
+      "bounds": [
+        2.0,
+        5.0
+      ],
+      "description": "Diagonal internal twin-ear tube outer radius (um)"
+    },
+    "t_eard": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Diagonal internal twin-ear tube wall (um)"
+    },
+    "theta_eard": {
+      "value": 40.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Diagonal twin-ear glued angle (deg)"
+    },
+    "alpha_d": {
+      "value": 56.0,
+      "bounds": [
+        32.0,
+        108.0
+      ],
+      "description": "Diagonal twin-ear half-angle (deg)"
+    },
+    "r_rod": {
+      "value": 1.8,
+      "bounds": [
+        0.7,
+        3.6
+      ],
+      "description": "Flanking interstitial jacket rod radius (um)"
+    },
+    "theta_rod": {
+      "value": 42.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Flanking jacket rod glued angle (deg)"
+    },
+    "beta_rod": {
+      "value": 24.0,
+      "bounds": [
+        18.0,
+        29.0
+      ],
+      "description": "Flanking jacket rod azimuth from cardinal axis (deg)"
+    }
+  },
+  "derived": {
+    "r_card_in": "r_card - t_card",
+    "r_diag_in": "r_diag - t_diag",
+    "d_card": "r_core + r_card",
+    "r_jacket": "sqrt((d_card)**2 + (r_card)**2 + 2.0 * (d_card) * (r_card) * cos(radians(0.5 * (theta_card))))",
+    "d_rearc": "sqrt((r_card_in)**2 - ((r_rearc) * sin(radians(0.5 * (theta_rearc))))**2) - (r_rearc) * cos(radians(0.5 * (theta_rearc)))",
+    "d_wingc": "sqrt((r_card_in)**2 - ((r_wingc) * sin(radians(0.5 * (theta_wingc))))**2) - (r_wingc) * cos(radians(0.5 * (theta_wingc)))",
+    "d_diag": "sqrt((r_jacket)**2 - ((r_diag) * sin(radians(0.5 * (theta_diag))))**2) - (r_diag) * cos(radians(0.5 * (theta_diag)))",
+    "d_eard": "sqrt((r_diag_in)**2 - ((r_eard) * sin(radians(0.5 * (theta_eard))))**2) - (r_eard) * cos(radians(0.5 * (theta_eard)))",
+    "d_rod": "sqrt((r_jacket)**2 - ((r_rod) * sin(radians(0.5 * (theta_rod))))**2) - (r_rod) * cos(radians(0.5 * (theta_rod)))"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "card",
+      "kind": "tube",
+      "repeat": {
+        "count": 4,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_card",
+        "angle_deg": "90.0 * k"
+      },
+      "outer_radius": "r_card",
+      "wall": "t_card",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "rear",
+          "kind": "tube",
+          "position": {
+            "radius": "d_rearc",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_rearc",
+          "wall": "t_rearc",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "wing_pos",
+          "kind": "tube",
+          "position": {
+            "radius": "d_wingc",
+            "angle_deg": "parent_angle_deg + alpha_c"
+          },
+          "outer_radius": "r_wingc",
+          "wall": "t_wingc",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "wing_neg",
+          "kind": "tube",
+          "position": {
+            "radius": "d_wingc",
+            "angle_deg": "parent_angle_deg - alpha_c"
+          },
+          "outer_radius": "r_wingc",
+          "wall": "t_wingc",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diag",
+      "kind": "tube",
+      "repeat": {
+        "count": 4,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_diag",
+        "angle_deg": "90.0 * k + 45.0"
+      },
+      "outer_radius": "r_diag",
+      "wall": "t_diag",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "ear_pos",
+          "kind": "tube",
+          "position": {
+            "radius": "d_eard",
+            "angle_deg": "parent_angle_deg + alpha_d"
+          },
+          "outer_radius": "r_eard",
+          "wall": "t_eard",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "ear_neg",
+          "kind": "tube",
+          "position": {
+            "radius": "d_eard",
+            "angle_deg": "parent_angle_deg - alpha_d"
+          },
+          "outer_radius": "r_eard",
+          "wall": "t_eard",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rod_pos",
+      "kind": "rod",
+      "repeat": {
+        "count": 4,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_rod",
+        "angle_deg": "90.0 * k + beta_rod"
+      },
+      "radius": "r_rod",
+      "contacts": [
+        "jacket"
+      ]
+    },
+    {
+      "id": "rod_neg",
+      "kind": "rod",
+      "repeat": {
+        "count": 4,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_rod",
+        "angle_deg": "90.0 * k - beta_rod"
+      },
+      "radius": "r_rod",
+      "contacts": [
+        "jacket"
+      ]
+    }
+  ],
+  "constraints": [],
+  "best_parameters": {
+    "r_core": 20.0,
+    "r_card": 13.5,
+    "t_card": 1.24,
+    "theta_card": 34.0,
+    "r_rearc": 4.2,
+    "t_rearc": 1.2,
+    "theta_rearc": 38.0,
+    "r_wingc": 3.4,
+    "t_wingc": 1.18,
+    "theta_wingc": 38.0,
+    "alpha_c": 84.0,
+    "r_diag": 10.0,
+    "t_diag": 1.2,
+    "theta_diag": 36.0,
+    "r_eard": 3.0,
+    "t_eard": 1.18,
+    "theta_eard": 40.0,
+    "alpha_d": 56.0,
+    "r_rod": 1.8,
+    "theta_rod": 42.0,
+    "beta_rod": 24.0
+  },
+  "campaign_state": {
+    "current_stage": "pending",
+    "bayesian_completed": false,
+    "adjoint_completed": false,
+    "bayesian_evaluations": 0,
+    "adjoint_iterations": 0
+  }
+}

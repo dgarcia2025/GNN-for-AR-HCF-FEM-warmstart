@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "name": "Design 06: Octagonal C4v Alternating Double-Nested and Single-Wall AR-HCF",
+  "description": "8-tube cladding alternating between 4 large double-nested tubes at 0/90/180/270 deg and 4 smaller un-nested single-wall tubes at 45/135/225/315 deg.",
+  "patent_novelty_rationale": "Alternates 3-layer double-nested primary tubes with 1-layer un-nested auxiliary tubes around an 8-element ring, combining ultra-low radial leakage on principal axes with high-permeability diagonal HOM stripping channels.",
+  "min_core_radius": 11.0,
+  "min_clearance": 0.25,
+  "contact_angle_range": [
+    30.0,
+    100.0
+  ],
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core": {
+      "value": 18.2,
+      "bounds": [
+        12.5,
+        30.0
+      ],
+      "description": "Inscribed core radius from main tubes (um)"
+    },
+    "r_main": {
+      "value": 12.0,
+      "bounds": [
+        8.0,
+        17.5
+      ],
+      "description": "Double-nested main tube outer radius (um)"
+    },
+    "t_main": {
+      "value": 1.22,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Double-nested main tube wall (um)"
+    },
+    "theta_main": {
+      "value": 30.0,
+      "bounds": [
+        30.0,
+        100.0
+      ],
+      "description": "Main tube glued angle on jacket (deg)"
+    },
+    "r_nest1": {
+      "value": 7.0,
+      "bounds": [
+        4.2,
+        12.0
+      ],
+      "description": "First nested tube outer radius (um)"
+    },
+    "t_nest1": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "First nested tube wall (um)"
+    },
+    "theta_nest1": {
+      "value": 32.0,
+      "bounds": [
+        30.0,
+        100.0
+      ],
+      "description": "First nested tube glued angle on main tube (deg)"
+    },
+    "r_nest2": {
+      "value": 3.4,
+      "bounds": [
+        1.9,
+        6.8
+      ],
+      "description": "Second nested tube outer radius (um)"
+    },
+    "t_nest2": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Second nested tube wall (um)"
+    },
+    "theta_nest2": {
+      "value": 38.0,
+      "bounds": [
+        30.0,
+        100.0
+      ],
+      "description": "Second nested tube glued angle on first nested tube (deg)"
+    },
+    "r_single": {
+      "value": 6.2,
+      "bounds": [
+        2.5,
+        11.0
+      ],
+      "description": "Diagonal single-wall tube outer radius (um)"
+    },
+    "t_single": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Diagonal single-wall tube wall (um)"
+    },
+    "theta_single": {
+      "value": 32.0,
+      "bounds": [
+        30.0,
+        100.0
+      ],
+      "description": "Diagonal single-wall tube glued angle on jacket (deg)"
+    }
+  },
+  "derived": {
+    "r_main_in": "r_main - t_main",
+    "r_nest1_in": "r_nest1 - t_nest1",
+    "d_main": "r_core + r_main",
+    "r_jacket": "sqrt(d_main**2 + r_main**2 + 2.0 * d_main * r_main * cos(radians(0.5 * theta_main)))",
+    "d_nest1": "sqrt(r_main_in**2 - (r_nest1 * sin(radians(0.5 * theta_nest1)))**2) - r_nest1 * cos(radians(0.5 * theta_nest1))",
+    "d_nest2": "sqrt(r_nest1_in**2 - (r_nest2 * sin(radians(0.5 * theta_nest2)))**2) - r_nest2 * cos(radians(0.5 * theta_nest2))",
+    "d_single": "sqrt(r_jacket**2 - (r_single * sin(radians(0.5 * theta_single)))**2) - r_single * cos(radians(0.5 * theta_single))"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "main",
+      "kind": "tube",
+      "repeat": {
+        "count": 4,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main",
+        "angle_deg": "90.0 * k"
+      },
+      "outer_radius": "r_main",
+      "wall": "t_main",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "nest1",
+          "kind": "tube",
+          "position": {
+            "radius": "d_nest1",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_nest1",
+          "wall": "t_nest1",
+          "contacts": [
+            "parent"
+          ],
+          "children": [
+            {
+              "id": "nest2",
+              "kind": "tube",
+              "position": {
+                "radius": "d_nest2",
+                "angle_deg": "parent_angle_deg"
+              },
+              "outer_radius": "r_nest2",
+              "wall": "t_nest2",
+              "contacts": [
+                "parent"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single",
+      "kind": "tube",
+      "repeat": {
+        "count": 4,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_single",
+        "angle_deg": "90.0 * k + 45.0"
+      },
+      "outer_radius": "r_single",
+      "wall": "t_single",
+      "contacts": [
+        "jacket"
+      ]
+    }
+  ],
+  "constraints": [],
+  "best_parameters": {
+    "r_core": 12.5,
+    "r_main": 17.5,
+    "t_main": 1.1369688132001963,
+    "theta_main": 30.0,
+    "r_nest1": 11.941458704548381,
+    "t_nest1": 1.1142164985612806,
+    "theta_nest1": 60.76336694090813,
+    "r_nest2": 6.800000000000001,
+    "t_nest2": 1.1055029063691018,
+    "theta_nest2": 52.682432360193175,
+    "r_single": 7.582818047542912,
+    "t_single": 1.2204406264088874,
+    "theta_single": 34.454598758836305
+  },
+  "campaign_state": {
+    "current_stage": "complete",
+    "bayesian_completed": true,
+    "adjoint_completed": true,
+    "bayesian_evaluations": 1350,
+    "adjoint_iterations": 0,
+    "bayesian_started_at": 1795349363.5699131,
+    "bayesian_target_hours": 72.0,
+    "updated_at_utc": "2026-11-28T06:37:06.723975+00:00",
+    "bayesian_elapsed_seconds": 259200.0,
+    "best_bayesian_cl_fm": 0.006913896317196982,
+    "best_cl_fm": 0.00691389631718584,
+    "adjoint_started_at": 1795610220.1664436,
+    "adjoint_target_hours": 24.0,
+    "best_adjoint_objective": -3.542604079610543,
+    "best_cl_hom": 0.16674384219482036,
+    "best_homer": 24.11720317244937,
+    "adjoint_elapsed_seconds": 86404.14,
+    "adjoint_current_parameters": {
+      "r_core": 12.5,
+      "r_main": 17.5,
+      "t_main": 1.1369688132001963,
+      "theta_main": 30.0,
+      "r_nest1": 11.941458704548381,
+      "t_nest1": 1.1142164985612806,
+      "theta_nest1": 60.76336694090813,
+      "r_nest2": 6.800000000000001,
+      "t_nest2": 1.1055029063691018,
+      "theta_nest2": 52.682432360193175,
+      "r_single": 7.582818047542912,
+      "t_single": 1.2204406264088874,
+      "theta_single": 34.454598758836305
+    }
+  }
+}

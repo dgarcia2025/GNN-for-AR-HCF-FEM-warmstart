@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "name": "Design 11: Chiral C5 Pinwheel Turbine AR-HCF",
+  "description": "5-fold mirror-broken chiral cladding where each primary tube contains a tilted double-nested stack, an asymmetric leading wing tube, and a trailing internal solid rod, paired with azimuthally skewed interstitial jacket tubes.",
+  "patent_novelty_rationale": "Breaks all reflection planes via pure C5 chirality (asymmetric wing-tube vs. trailing-rod pairing, azimuthally tilted 2nd-level sub-nested capillaries, and chirally shifted interstitial tubes), lying outside mirror-symmetric NANF/DNANF/CTF patent claims.",
+  "min_core_radius": 11.0,
+  "min_clearance": 0.25,
+  "contact_angle_range": [
+    30.0,
+    100.0
+  ],
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core": {
+      "value": 17.5,
+      "bounds": [
+        12.0,
+        24.0
+      ],
+      "description": "Inscribed core radius (um)"
+    },
+    "r_main": {
+      "value": 16.0,
+      "bounds": [
+        11.5,
+        22.0
+      ],
+      "description": "Primary tube outer radius (um)"
+    },
+    "t_main": {
+      "value": 1.22,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Primary tube wall thickness (um)"
+    },
+    "theta_main": {
+      "value": 34.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Primary tube glued angle on jacket (deg)"
+    },
+    "r_rear": {
+      "value": 7.0,
+      "bounds": [
+        4.5,
+        11.0
+      ],
+      "description": "Rear nested tube outer radius (um)"
+    },
+    "t_rear": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Rear nested tube wall (um)"
+    },
+    "theta_rear": {
+      "value": 38.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Rear nested tube glued angle on main (deg)"
+    },
+    "r_sub": {
+      "value": 2.8,
+      "bounds": [
+        2.0,
+        5.2
+      ],
+      "description": "Chiral sub-nested tube outer radius (um)"
+    },
+    "t_sub": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Chiral sub-nested tube wall (um)"
+    },
+    "theta_sub": {
+      "value": 42.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Chiral sub-nested glued angle on rear (deg)"
+    },
+    "gamma_sub": {
+      "value": 28.0,
+      "bounds": [
+        -70.0,
+        70.0
+      ],
+      "description": "Chiral azimuth tilt of sub-nested tube inside rear (deg)"
+    },
+    "r_lead": {
+      "value": 3.4,
+      "bounds": [
+        2.0,
+        6.0
+      ],
+      "description": "Leading wing nested tube outer radius (um)"
+    },
+    "t_lead": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Leading wing nested tube wall (um)"
+    },
+    "theta_lead": {
+      "value": 40.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Leading wing glued angle on main (deg)"
+    },
+    "alpha_lead": {
+      "value": 92.0,
+      "bounds": [
+        62.0,
+        132.0
+      ],
+      "description": "Leading wing chiral azimuth offset (deg)"
+    },
+    "r_trail_rod": {
+      "value": 2.0,
+      "bounds": [
+        0.7,
+        4.2
+      ],
+      "description": "Trailing internal solid rod radius (um)"
+    },
+    "theta_trail_rod": {
+      "value": 44.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Trailing solid rod glued angle on main (deg)"
+    },
+    "alpha_trail": {
+      "value": 86.0,
+      "bounds": [
+        55.0,
+        135.0
+      ],
+      "description": "Trailing solid rod opposite azimuth offset (deg)"
+    },
+    "r_inter": {
+      "value": 4.0,
+      "bounds": [
+        2.0,
+        7.5
+      ],
+      "description": "Chiral interstitial jacket tube outer radius (um)"
+    },
+    "t_inter": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Chiral interstitial jacket tube wall (um)"
+    },
+    "theta_inter": {
+      "value": 38.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Chiral interstitial tube glued angle on jacket (deg)"
+    },
+    "delta_chiral": {
+      "value": 4.5,
+      "bounds": [
+        -10.0,
+        10.0
+      ],
+      "description": "Azimuthal chiral shift of interstitial tubes (deg)"
+    }
+  },
+  "derived": {
+    "r_main_in": "r_main - t_main",
+    "r_rear_in": "r_rear - t_rear",
+    "d_main": "r_core + r_main",
+    "r_jacket": "sqrt((d_main)**2 + (r_main)**2 + 2.0 * (d_main) * (r_main) * cos(radians(0.5 * (theta_main))))",
+    "d_rear": "sqrt((r_main_in)**2 - ((r_rear) * sin(radians(0.5 * (theta_rear))))**2) - (r_rear) * cos(radians(0.5 * (theta_rear)))",
+    "d_sub": "sqrt((r_rear_in)**2 - ((r_sub) * sin(radians(0.5 * (theta_sub))))**2) - (r_sub) * cos(radians(0.5 * (theta_sub)))",
+    "d_lead": "sqrt((r_main_in)**2 - ((r_lead) * sin(radians(0.5 * (theta_lead))))**2) - (r_lead) * cos(radians(0.5 * (theta_lead)))",
+    "d_trail_rod": "sqrt((r_main_in)**2 - ((r_trail_rod) * sin(radians(0.5 * (theta_trail_rod))))**2) - (r_trail_rod) * cos(radians(0.5 * (theta_trail_rod)))",
+    "d_inter": "sqrt((r_jacket)**2 - ((r_inter) * sin(radians(0.5 * (theta_inter))))**2) - (r_inter) * cos(radians(0.5 * (theta_inter)))"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "main",
+      "kind": "tube",
+      "repeat": {
+        "count": 5,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main",
+        "angle_deg": "72.0 * k"
+      },
+      "outer_radius": "r_main",
+      "wall": "t_main",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "rear",
+          "kind": "tube",
+          "position": {
+            "radius": "d_rear",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_rear",
+          "wall": "t_rear",
+          "contacts": [
+            "parent"
+          ],
+          "children": [
+            {
+              "id": "sub",
+              "kind": "tube",
+              "position": {
+                "radius": "d_sub",
+                "angle_deg": "parent_angle_deg + gamma_sub"
+              },
+              "outer_radius": "r_sub",
+              "wall": "t_sub",
+              "contacts": [
+                "parent"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lead_wing",
+          "kind": "tube",
+          "position": {
+            "radius": "d_lead",
+            "angle_deg": "parent_angle_deg + alpha_lead"
+          },
+          "outer_radius": "r_lead",
+          "wall": "t_lead",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "trail_rod",
+          "kind": "rod",
+          "position": {
+            "radius": "d_trail_rod",
+            "angle_deg": "parent_angle_deg - alpha_trail"
+          },
+          "radius": "r_trail_rod",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inter",
+      "kind": "tube",
+      "repeat": {
+        "count": 5,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_inter",
+        "angle_deg": "72.0 * k + 36.0 + delta_chiral"
+      },
+      "outer_radius": "r_inter",
+      "wall": "t_inter",
+      "contacts": [
+        "jacket"
+      ]
+    }
+  ],
+  "constraints": [],
+  "best_parameters": {
+    "r_core": 15.471959678929096,
+    "r_main": 18.91796792135647,
+    "t_main": 1.1714611380808113,
+    "theta_main": 30.0,
+    "r_rear": 10.759209738401879,
+    "t_rear": 1.1614923042087573,
+    "theta_rear": 37.36868964140223,
+    "r_sub": 3.9502484355958054,
+    "t_sub": 1.3245412420116527,
+    "theta_sub": 30.932572988004022,
+    "gamma_sub": 16.935936541627726,
+    "r_lead": 3.049331146878959,
+    "t_lead": 1.3043180964271528,
+    "theta_lead": 32.72843393548154,
+    "alpha_lead": 92.01451026370822,
+    "r_trail_rod": 1.1382748419566968,
+    "theta_trail_rod": 51.88042099061783,
+    "alpha_trail": 55.63795245715356,
+    "r_inter": 2.0,
+    "t_inter": 1.1165334544372139,
+    "theta_inter": 31.046180285153785,
+    "delta_chiral": 8.024037493111987
+  },
+  "campaign_state": {
+    "current_stage": "complete",
+    "bayesian_completed": true,
+    "adjoint_completed": true,
+    "bayesian_evaluations": 1377,
+    "adjoint_iterations": 12,
+    "loss_metric": "total_loss",
+    "bayesian_started_at": 1797289384.690562,
+    "bayesian_target_hours": 72.0,
+    "updated_at_utc": "2026-12-19T19:39:26.668469+00:00",
+    "bayesian_elapsed_seconds": 259203.65,
+    "best_bayesian_objective": 0.07532056678633886,
+    "best_bayesian_cl_fm": 0.017760293176795918,
+    "best_cl_fm": 0.11036712354491489,
+    "best_bayesian_total_loss_fm": 0.07532056678633886,
+    "best_total_loss_fm": 0.1651565377637529,
+    "best_ssl_fm": 0.03922980615363359,
+    "best_mbl_fm": 0.015559608065204412,
+    "best_f_fm": 362.4714696272667,
+    "best_a_eff_fm": 464.9867110146486,
+    "adjoint_started_at": 1797550454.5807197,
+    "adjoint_target_hours": 24.0,
+    "best_adjoint_objective": -3.3900075703027666,
+    "best_cl_hom": 66.95748155603444,
+    "best_homer": 606.6795926667917,
+    "best_total_loss_hom": 67.21616743063925,
+    "adjoint_elapsed_seconds": 56109.31,
+    "adjoint_current_parameters": {
+      "r_core": 15.471959678929096,
+      "r_main": 18.91796792135647,
+      "t_main": 1.1714611380808113,
+      "theta_main": 30.0,
+      "r_rear": 10.759209738401879,
+      "t_rear": 1.1614923042087573,
+      "theta_rear": 37.36868964140223,
+      "r_sub": 3.9502484355958054,
+      "t_sub": 1.3245412420116527,
+      "theta_sub": 30.932572988004022,
+      "gamma_sub": 16.935936541627726,
+      "r_lead": 3.049331146878959,
+      "t_lead": 1.3043180964271528,
+      "theta_lead": 32.72843393548154,
+      "alpha_lead": 92.01451026370822,
+      "r_trail_rod": 1.1382748419566968,
+      "theta_trail_rod": 51.88042099061783,
+      "alpha_trail": 55.63795245715356,
+      "r_inter": 2.0,
+      "t_inter": 1.1165334544372139,
+      "theta_inter": 31.046180285153785,
+      "delta_chiral": 8.024037493111987
+    },
+    "adjoint_stop_reason": "line_search_stalled",
+    "modal_analysis_completed": true,
+    "modal_analysis_completed_at_utc": "2026-12-20T10:00:55.838003+00:00"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "name": "Design 09: Heptagonal Nested With Internal Rear Solid Rods AR-HCF",
+  "description": "7-fold symmetric cladding with 7 primary tubes fused to the jacket, each containing a nested hollow tube that houses an internal solid silica rod fused to its rear wall.",
+  "patent_novelty_rationale": "Uses a 7-fold hybrid Tube -> Nested Tube -> Internal Solid Silica Rod hierarchy, replacing a fragile third capillary draw with a solid dielectric anchor inside each nested tube bore.",
+  "min_core_radius": 11.0,
+  "min_clearance": 0.25,
+  "contact_angle_range": [
+    30.0,
+    100.0
+  ],
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core": {
+      "value": 18.0,
+      "bounds": [
+        12.0,
+        24.5
+      ],
+      "description": "Inscribed core radius (um)"
+    },
+    "r_main": {
+      "value": 11.0,
+      "bounds": [
+        7.0,
+        15.5
+      ],
+      "description": "Primary tube outer radius (um)"
+    },
+    "t_main": {
+      "value": 1.22,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Primary tube wall thickness (um)"
+    },
+    "theta_main": {
+      "value": 30.0,
+      "bounds": [
+        30.0,
+        100.0
+      ],
+      "description": "Primary tube glued angle on jacket (deg)"
+    },
+    "r_nest": {
+      "value": 6.4,
+      "bounds": [
+        3.4,
+        10.5
+      ],
+      "description": "Nested tube outer radius (um)"
+    },
+    "t_nest": {
+      "value": 1.22,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Nested tube wall thickness (um)"
+    },
+    "theta_nest": {
+      "value": 35.0,
+      "bounds": [
+        30.0,
+        100.0
+      ],
+      "description": "Nested tube glued angle on parent (deg)"
+    },
+    "r_rod": {
+      "value": 2.4,
+      "bounds": [
+        0.6,
+        5.2
+      ],
+      "description": "Internal rear solid silica rod radius (um)"
+    },
+    "theta_rod": {
+      "value": 40.0,
+      "bounds": [
+        30.0,
+        100.0
+      ],
+      "description": "Internal rear rod glued angle on nested tube (deg)"
+    }
+  },
+  "derived": {
+    "r_main_in": "r_main - t_main",
+    "r_nest_in": "r_nest - t_nest",
+    "d_main": "r_core + r_main",
+    "r_jacket": "sqrt(d_main**2 + r_main**2 + 2.0 * d_main * r_main * cos(radians(0.5 * theta_main)))",
+    "d_nest": "sqrt(r_main_in**2 - (r_nest * sin(radians(0.5 * theta_nest)))**2) - r_nest * cos(radians(0.5 * theta_nest))",
+    "d_rod": "sqrt(r_nest_in**2 - (r_rod * sin(radians(0.5 * theta_rod)))**2) - r_rod * cos(radians(0.5 * theta_rod))"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "main",
+      "kind": "tube",
+      "repeat": {
+        "count": 7,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main",
+        "angle_deg": "360.0 * k / 7.0"
+      },
+      "outer_radius": "r_main",
+      "wall": "t_main",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "nest",
+          "kind": "tube",
+          "position": {
+            "radius": "d_nest",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_nest",
+          "wall": "t_nest",
+          "contacts": [
+            "parent"
+          ],
+          "children": [
+            {
+              "id": "inner_rod",
+              "kind": "rod",
+              "position": {
+                "radius": "d_rod",
+                "angle_deg": "parent_angle_deg"
+              },
+              "radius": "r_rod",
+              "contacts": [
+                "parent"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "constraints": [],
+  "best_parameters": {
+    "r_core": 24.409015213609635,
+    "r_main": 15.5,
+    "t_main": 1.140539130185891,
+    "theta_main": 30.0,
+    "r_nest": 7.5400315890787315,
+    "t_nest": 1.1631704234012996,
+    "theta_nest": 30.0,
+    "r_rod": 0.6,
+    "theta_rod": 100.0
+  },
+  "campaign_state": {
+    "current_stage": "complete",
+    "bayesian_completed": true,
+    "adjoint_completed": true,
+    "bayesian_evaluations": 1557,
+    "adjoint_iterations": 29,
+    "bayesian_started_at": 1796567824.6606843,
+    "bayesian_target_hours": 72.0,
+    "updated_at_utc": "2026-12-10T16:00:57.019935+00:00",
+    "bayesian_elapsed_seconds": 259200.42,
+    "best_bayesian_cl_fm": 0.0252949888523351,
+    "best_cl_fm": 0.02689795993003127,
+    "adjoint_started_at": 1796829269.7483919,
+    "adjoint_target_hours": 24.0,
+    "best_adjoint_objective": -2.3537279359499044,
+    "best_cl_hom": 0.16336786013828825,
+    "best_homer": 6.073615269085514,
+    "adjoint_elapsed_seconds": 86424.96,
+    "adjoint_current_parameters": {
+      "r_core": 24.409015213609635,
+      "r_main": 15.5,
+      "t_main": 1.140539130185891,
+      "theta_main": 30.0,
+      "r_nest": 7.5400315890787315,
+      "t_nest": 1.1631704234012996,
+      "theta_nest": 30.0,
+      "r_rod": 0.6,
+      "theta_rod": 100.0
+    },
+    "loss_metric": "cl",
+    "best_total_loss_fm": 0.9631602405854235,
+    "best_ssl_fm": 0.010555501571331153,
+    "best_mbl_fm": 0.9257067790840611,
+    "best_total_loss_hom": 0.871333529715257,
+    "modal_analysis_completed": true,
+    "modal_analysis_completed_at_utc": "2026-12-11T05:20:10.468444+00:00"
+  }
+}

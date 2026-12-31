@@ -1,0 +1,23 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Local caches & temporary files
+.mplconfig/
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Generated outputs when running scripts locally
+code/GNN/data/
+code/GNN/models/
+code/GNN/plots/
+code/Convergence/data/
+code/Convergence/plots/
+code/Time reduction/data/
+code/Time reduction/plots/
+code/Warm start comparison/data/
+code/Warm start comparison/plots/

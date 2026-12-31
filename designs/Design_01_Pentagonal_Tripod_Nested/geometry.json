@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "name": "Design 01: Pentagonal Tripod-Nested AR-HCF",
+  "description": "5-fold symmetric cladding with 5 primary tubes fused to the jacket, each containing 3 non-touching nested tubes arranged in a tripod (1 rear + 2 lateral wing tubes).",
+  "patent_novelty_rationale": "Replaces coaxial single/double nested tubes and conjoined internal struts with a 5-fold tripod of three separate internal nested tubes per primary tube, forming a 3-lobed internal sub-cavity that strips LP11 while shielding LP01.",
+  "min_core_radius": 13.5,
+  "min_clearance": 0.3,
+  "min_contact_length": 3.0,
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core": {
+      "value": 17.0,
+      "bounds": [
+        15.5,
+        18.5
+      ],
+      "description": "Inscribed core radius (um)"
+    },
+    "r_main": {
+      "value": 14.4,
+      "bounds": [
+        13.6,
+        15.1
+      ],
+      "description": "Primary tube outer radius (um)"
+    },
+    "t_main": {
+      "value": 1.22,
+      "bounds": [
+        1.12,
+        1.38
+      ],
+      "description": "Primary tube wall thickness (um)"
+    },
+    "w_main": {
+      "value": 3.6,
+      "bounds": [
+        3.2,
+        4.3
+      ],
+      "description": "Primary tube jacket glued chord (um)"
+    },
+    "r_rear": {
+      "value": 4.35,
+      "bounds": [
+        4.0,
+        4.7
+      ],
+      "description": "Rear nested tube outer radius (um)"
+    },
+    "t_rear": {
+      "value": 1.2,
+      "bounds": [
+        1.12,
+        1.38
+      ],
+      "description": "Rear nested tube wall thickness (um)"
+    },
+    "w_rear": {
+      "value": 3.45,
+      "bounds": [
+        3.15,
+        3.8
+      ],
+      "description": "Rear nested tube glued chord (um)"
+    },
+    "r_wing": {
+      "value": 3.9,
+      "bounds": [
+        3.6,
+        4.2
+      ],
+      "description": "Wing nested tube outer radius (um)"
+    },
+    "t_wing": {
+      "value": 1.18,
+      "bounds": [
+        1.12,
+        1.38
+      ],
+      "description": "Wing nested tube wall thickness (um)"
+    },
+    "w_wing": {
+      "value": 3.4,
+      "bounds": [
+        3.15,
+        3.7
+      ],
+      "description": "Wing nested tube glued chord (um)"
+    },
+    "alpha_wing": {
+      "value": 79.0,
+      "bounds": [
+        75.0,
+        83.0
+      ],
+      "description": "Wing nested tube azimuth offset (deg)"
+    }
+  },
+  "derived": {
+    "r_main_in": "r_main - t_main",
+    "d_main": "r_core + r_main",
+    "r_jacket": "sqrt((d_main + sqrt(r_main**2 - (0.5*w_main)**2))**2 + (0.5*w_main)**2)",
+    "d_rear": "sqrt((r_main_in)**2 - (0.5*(w_rear))**2) - sqrt((r_rear)**2 - (0.5*(w_rear))**2)",
+    "d_wing": "sqrt((r_main_in)**2 - (0.5*(w_wing))**2) - sqrt((r_wing)**2 - (0.5*(w_wing))**2)"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "main",
+      "kind": "tube",
+      "repeat": {
+        "count": 5,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main",
+        "angle_deg": "72.0 * k"
+      },
+      "outer_radius": "r_main",
+      "wall": "t_main",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "rear",
+          "kind": "tube",
+          "position": {
+            "radius": "d_rear",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_rear",
+          "wall": "t_rear",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "wing_pos",
+          "kind": "tube",
+          "position": {
+            "radius": "d_wing",
+            "angle_deg": "parent_angle_deg + alpha_wing"
+          },
+          "outer_radius": "r_wing",
+          "wall": "t_wing",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "wing_neg",
+          "kind": "tube",
+          "position": {
+            "radius": "d_wing",
+            "angle_deg": "parent_angle_deg - alpha_wing"
+          },
+          "outer_radius": "r_wing",
+          "wall": "t_wing",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    }
+  ],
+  "constraints": [],
+  "best_parameters": {
+    "r_core": 15.608164377121279,
+    "r_main": 14.848508481891413,
+    "t_main": 1.201927058485824,
+    "w_main": 3.3115971349058535,
+    "r_rear": 4.536563928030195,
+    "t_rear": 1.2276564159898296,
+    "w_rear": 3.7549325630490946,
+    "r_wing": 4.169546612034438,
+    "t_wing": 1.2561630363027387,
+    "w_wing": 3.4587306789002095,
+    "alpha_wing": 76.85686186459218
+  },
+  "campaign_state": {
+    "current_stage": "complete",
+    "bayesian_completed": true,
+    "adjoint_completed": true,
+    "bayesian_evaluations": 1063,
+    "adjoint_iterations": 7,
+    "bayesian_started_at": 1793282238.9495697,
+    "bayesian_target_hours": 72.0,
+    "updated_at_utc": "2026-11-05T19:51:52.324615+00:00",
+    "bayesian_elapsed_seconds": 259200.0,
+    "best_bayesian_cl_fm": 0.24108188840987266,
+    "best_cl_fm": 0.1680382592409604,
+    "adjoint_started_at": 1793811097.240677,
+    "adjoint_target_hours": 24.0,
+    "best_adjoint_objective": -2.8457155575976474,
+    "best_cl_hom": 19.793924317645292,
+    "best_homer": 117.79415239752969,
+    "adjoint_current_parameters": {
+      "r_core": 15.608164377121279,
+      "r_main": 14.848508481891413,
+      "t_main": 1.201927058485824,
+      "w_main": 3.3115971349058535,
+      "r_rear": 4.536563928030195,
+      "t_rear": 1.2276564159898296,
+      "w_rear": 3.7549325630490946,
+      "r_wing": 4.169546612034438,
+      "t_wing": 1.2561630363027387,
+      "w_wing": 3.4587306789002095,
+      "alpha_wing": 76.85686186459218
+    },
+    "adjoint_elapsed_seconds": 86625.28
+  }
+}

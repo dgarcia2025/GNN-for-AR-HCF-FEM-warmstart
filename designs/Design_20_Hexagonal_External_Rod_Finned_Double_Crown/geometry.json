@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "name": "Design 20: Hexagonal External Rod-Finned Double Crown AR-HCF",
+  "description": "12-tube hexagonal crown alternating 6 double-nested primary tubes carrying externally fused solid silica fin rods with 6 interstitial jacket tubes containing twin-ear micro-tubes.",
+  "patent_novelty_rationale": "Attaches external non-bridging solid silica fin rods directly to the outer walls of double-nested capillaries while interleaving twin-ear-nested interstitial capillaries, distinct from NANF/DNANF/CTF patent claims.",
+  "min_core_radius": 11.0,
+  "min_clearance": 0.25,
+  "contact_angle_range": [
+    30.0,
+    100.0
+  ],
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core": {
+      "value": 23.0,
+      "bounds": [
+        16.0,
+        30.0
+      ],
+      "description": "Inscribed core radius from primary tubes (um)"
+    },
+    "r_main": {
+      "value": 12.2,
+      "bounds": [
+        9.0,
+        16.5
+      ],
+      "description": "Primary double-nested tube outer radius (um)"
+    },
+    "t_main": {
+      "value": 1.24,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Primary tube wall (um)"
+    },
+    "theta_main": {
+      "value": 34.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Primary tube glued angle on jacket (deg)"
+    },
+    "r_nest1": {
+      "value": 6.6,
+      "bounds": [
+        4.4,
+        10.0
+      ],
+      "description": "1st coaxial nested tube outer radius (um)"
+    },
+    "t_nest1": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "1st coaxial nested tube wall (um)"
+    },
+    "theta_nest1": {
+      "value": 36.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "1st nested glued angle on main (deg)"
+    },
+    "r_nest2": {
+      "value": 3.0,
+      "bounds": [
+        2.0,
+        5.0
+      ],
+      "description": "2nd coaxial nested tube outer radius (um)"
+    },
+    "t_nest2": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "2nd coaxial nested tube wall (um)"
+    },
+    "theta_nest2": {
+      "value": 40.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "2nd nested glued angle on nest1 (deg)"
+    },
+    "r_erod": {
+      "value": 1.4,
+      "bounds": [
+        0.7,
+        2.8
+      ],
+      "description": "External solid fin rod fused to outer wall of main (um)"
+    },
+    "theta_erod": {
+      "value": 42.0,
+      "bounds": [
+        30.0,
+        75.0
+      ],
+      "description": "External fin rod glued angle on main outer wall (deg)"
+    },
+    "phi_erod": {
+      "value": 124.0,
+      "bounds": [
+        98.0,
+        145.0
+      ],
+      "description": "External fin rod azimuth around main tube (deg)"
+    },
+    "r_inter": {
+      "value": 6.6,
+      "bounds": [
+        4.6,
+        9.5
+      ],
+      "description": "Interstitial twin-ear jacket tube outer radius (um)"
+    },
+    "t_inter": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Interstitial jacket tube wall (um)"
+    },
+    "theta_inter": {
+      "value": 36.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Interstitial tube glued angle on jacket (deg)"
+    },
+    "r_iear": {
+      "value": 2.2,
+      "bounds": [
+        2.0,
+        3.4
+      ],
+      "description": "Micro twin-ear tube outer radius inside interstitial tube (um)"
+    },
+    "t_iear": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Micro twin-ear tube wall (um)"
+    },
+    "theta_iear": {
+      "value": 40.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Micro twin-ear glued angle on interstitial tube (deg)"
+    },
+    "alpha_iear": {
+      "value": 72.0,
+      "bounds": [
+        42.0,
+        110.0
+      ],
+      "description": "Micro twin-ear half-angle (deg)"
+    }
+  },
+  "derived": {
+    "r_main_in": "r_main - t_main",
+    "r_nest1_in": "r_nest1 - t_nest1",
+    "r_inter_in": "r_inter - t_inter",
+    "d_main": "r_core + r_main",
+    "r_jacket": "sqrt((d_main)**2 + (r_main)**2 + 2.0 * (d_main) * (r_main) * cos(radians(0.5 * (theta_main))))",
+    "d_nest1": "sqrt((r_main_in)**2 - ((r_nest1) * sin(radians(0.5 * (theta_nest1))))**2) - (r_nest1) * cos(radians(0.5 * (theta_nest1)))",
+    "d_nest2": "sqrt((r_nest1_in)**2 - ((r_nest2) * sin(radians(0.5 * (theta_nest2))))**2) - (r_nest2) * cos(radians(0.5 * (theta_nest2)))",
+    "d_erod": "(r_erod) * cos(radians(0.5 * (theta_erod))) + sqrt((r_main)**2 - ((r_erod) * sin(radians(0.5 * (theta_erod))))**2)",
+    "d_inter": "sqrt((r_jacket)**2 - ((r_inter) * sin(radians(0.5 * (theta_inter))))**2) - (r_inter) * cos(radians(0.5 * (theta_inter)))",
+    "d_iear": "sqrt((r_inter_in)**2 - ((r_iear) * sin(radians(0.5 * (theta_iear))))**2) - (r_iear) * cos(radians(0.5 * (theta_iear)))"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "main",
+      "kind": "tube",
+      "repeat": {
+        "count": 6,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main",
+        "angle_deg": "60.0 * k"
+      },
+      "outer_radius": "r_main",
+      "wall": "t_main",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "nest1",
+          "kind": "tube",
+          "position": {
+            "radius": "d_nest1",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_nest1",
+          "wall": "t_nest1",
+          "contacts": [
+            "parent"
+          ],
+          "children": [
+            {
+              "id": "nest2",
+              "kind": "tube",
+              "position": {
+                "radius": "d_nest2",
+                "angle_deg": "parent_angle_deg"
+              },
+              "outer_radius": "r_nest2",
+              "wall": "t_nest2",
+              "contacts": [
+                "parent"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "erod_pos",
+      "kind": "rod",
+      "repeat": {
+        "count": 6,
+        "index": "k"
+      },
+      "position": {
+        "x": "d_main * cos(radians(60.0 * k)) + d_erod * cos(radians(60.0 * k + phi_erod))",
+        "y": "d_main * sin(radians(60.0 * k)) + d_erod * sin(radians(60.0 * k + phi_erod))"
+      },
+      "radius": "r_erod",
+      "contacts": [
+        "main[*]"
+      ]
+    },
+    {
+      "id": "erod_neg",
+      "kind": "rod",
+      "repeat": {
+        "count": 6,
+        "index": "k"
+      },
+      "position": {
+        "x": "d_main * cos(radians(60.0 * k)) + d_erod * cos(radians(60.0 * k - phi_erod))",
+        "y": "d_main * sin(radians(60.0 * k)) + d_erod * sin(radians(60.0 * k - phi_erod))"
+      },
+      "radius": "r_erod",
+      "contacts": [
+        "main[*]"
+      ]
+    },
+    {
+      "id": "inter",
+      "kind": "tube",
+      "repeat": {
+        "count": 6,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_inter",
+        "angle_deg": "60.0 * k + 30.0"
+      },
+      "outer_radius": "r_inter",
+      "wall": "t_inter",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "iear_pos",
+          "kind": "tube",
+          "position": {
+            "radius": "d_iear",
+            "angle_deg": "parent_angle_deg + alpha_iear"
+          },
+          "outer_radius": "r_iear",
+          "wall": "t_iear",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "iear_neg",
+          "kind": "tube",
+          "position": {
+            "radius": "d_iear",
+            "angle_deg": "parent_angle_deg - alpha_iear"
+          },
+          "outer_radius": "r_iear",
+          "wall": "t_iear",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "expression": "d_erod > r_main_in + r_erod + 0.15",
+      "message": "External fin rod fusion must not breach primary tube inner bore"
+    }
+  ],
+  "best_parameters": {
+    "r_core": 23.0,
+    "r_main": 12.2,
+    "t_main": 1.24,
+    "theta_main": 34.0,
+    "r_nest1": 6.6,
+    "t_nest1": 1.2,
+    "theta_nest1": 36.0,
+    "r_nest2": 3.0,
+    "t_nest2": 1.18,
+    "theta_nest2": 40.0,
+    "r_erod": 1.4,
+    "theta_erod": 42.0,
+    "phi_erod": 124.0,
+    "r_inter": 6.6,
+    "t_inter": 1.2,
+    "theta_inter": 36.0,
+    "r_iear": 2.2,
+    "t_iear": 1.18,
+    "theta_iear": 40.0,
+    "alpha_iear": 72.0
+  },
+  "campaign_state": {
+    "current_stage": "pending",
+    "bayesian_completed": false,
+    "adjoint_completed": false,
+    "bayesian_evaluations": 0,
+    "adjoint_iterations": 0
+  }
+}

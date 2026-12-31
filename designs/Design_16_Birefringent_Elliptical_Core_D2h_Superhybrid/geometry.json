@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "name": "Design 16: Birefringent Elliptical-Core D2h Superhybrid AR-HCF",
+  "description": "D2h-symmetric tri-species cladding with 2 horizontal tripod-nested primary tubes, 4 angularly tunable off-axis double-nested tubes at +/-phi_y, and 2 polar Y-axis solid silica rods creating an intentional elliptical hollow core.",
+  "patent_novelty_rationale": "Combines three distinct cladding families in an angularly tunable D2h elliptical-core layout (tripod-nested X-anchors, double-nested off-axis quads, and polar Y solid rods) for independent polarization/HOM control outside existing PM-NANF patents.",
+  "min_core_radius": 11.0,
+  "min_clearance": 0.25,
+  "contact_angle_range": [
+    30.0,
+    100.0
+  ],
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core_x": {
+      "value": 16.0,
+      "bounds": [
+        12.0,
+        22.0
+      ],
+      "description": "Horizontal core semi-axis from X primary tubes (um)"
+    },
+    "r_main_x": {
+      "value": 15.5,
+      "bounds": [
+        11.0,
+        21.0
+      ],
+      "description": "X-axis primary tube outer radius (um)"
+    },
+    "t_main_x": {
+      "value": 1.3,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "X-axis primary tube wall (um)"
+    },
+    "theta_main_x": {
+      "value": 34.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "X-axis primary tube glued angle on jacket (deg)"
+    },
+    "r_rear_x": {
+      "value": 4.8,
+      "bounds": [
+        2.5,
+        8.0
+      ],
+      "description": "X-axis rear nested tube outer radius (um)"
+    },
+    "t_rear_x": {
+      "value": 1.22,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "X-axis rear nested tube wall (um)"
+    },
+    "theta_rear_x": {
+      "value": 38.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "X-axis rear nested glued angle (deg)"
+    },
+    "r_wing_x": {
+      "value": 3.8,
+      "bounds": [
+        2.0,
+        6.8
+      ],
+      "description": "X-axis wing nested tube outer radius (um)"
+    },
+    "t_wing_x": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "X-axis wing nested tube wall (um)"
+    },
+    "theta_wing_x": {
+      "value": 38.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "X-axis wing nested glued angle (deg)"
+    },
+    "alpha_wing_x": {
+      "value": 84.0,
+      "bounds": [
+        56.0,
+        120.0
+      ],
+      "description": "X-axis wing nested azimuth offset (deg)"
+    },
+    "r_main_y": {
+      "value": 11.6,
+      "bounds": [
+        8.2,
+        16.0
+      ],
+      "description": "Off-axis quad tube outer radius (um)"
+    },
+    "t_main_y": {
+      "value": 1.16,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Off-axis quad tube wall (um)"
+    },
+    "theta_main_y": {
+      "value": 36.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Off-axis quad tube glued angle on jacket (deg)"
+    },
+    "phi_y": {
+      "value": 56.0,
+      "bounds": [
+        46.0,
+        68.0
+      ],
+      "description": "Off-axis quad tube angular elevation from X-axis (deg)"
+    },
+    "r_nest_y1": {
+      "value": 6.2,
+      "bounds": [
+        4.2,
+        9.8
+      ],
+      "description": "Off-axis 1st nested tube outer radius (um)"
+    },
+    "t_nest_y1": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Off-axis 1st nested tube wall (um)"
+    },
+    "theta_nest_y1": {
+      "value": 38.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Off-axis 1st nested glued angle (deg)"
+    },
+    "r_nest_y2": {
+      "value": 2.8,
+      "bounds": [
+        2.0,
+        5.0
+      ],
+      "description": "Off-axis 2nd nested tube outer radius (um)"
+    },
+    "t_nest_y2": {
+      "value": 1.16,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Off-axis 2nd nested tube wall (um)"
+    },
+    "r_pole": {
+      "value": 5.5,
+      "bounds": [
+        2.2,
+        9.5
+      ],
+      "description": "Y-axis polar jacket solid rod radius (um)"
+    },
+    "theta_pole": {
+      "value": 42.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Y-axis polar solid rod glued angle on jacket (deg)"
+    }
+  },
+  "derived": {
+    "r_main_x_in": "r_main_x - t_main_x",
+    "r_main_y_in": "r_main_y - t_main_y",
+    "r_nest_y1_in": "r_nest_y1 - t_nest_y1",
+    "d_main_x": "r_core_x + r_main_x",
+    "r_jacket": "sqrt((d_main_x)**2 + (r_main_x)**2 + 2.0 * (d_main_x) * (r_main_x) * cos(radians(0.5 * (theta_main_x))))",
+    "d_rear_x": "sqrt((r_main_x_in)**2 - ((r_rear_x) * sin(radians(0.5 * (theta_rear_x))))**2) - (r_rear_x) * cos(radians(0.5 * (theta_rear_x)))",
+    "d_wing_x": "sqrt((r_main_x_in)**2 - ((r_wing_x) * sin(radians(0.5 * (theta_wing_x))))**2) - (r_wing_x) * cos(radians(0.5 * (theta_wing_x)))",
+    "d_main_y": "sqrt((r_jacket)**2 - ((r_main_y) * sin(radians(0.5 * (theta_main_y))))**2) - (r_main_y) * cos(radians(0.5 * (theta_main_y)))",
+    "d_nest_y1": "sqrt((r_main_y_in)**2 - ((r_nest_y1) * sin(radians(0.5 * (theta_nest_y1))))**2) - (r_nest_y1) * cos(radians(0.5 * (theta_nest_y1)))",
+    "d_nest_y2": "sqrt((r_nest_y1_in)**2 - ((r_nest_y2) * sin(radians(0.5 * (theta_nest_y1))))**2) - (r_nest_y2) * cos(radians(0.5 * (theta_nest_y1)))",
+    "d_pole": "sqrt((r_jacket)**2 - ((r_pole) * sin(radians(0.5 * (theta_pole))))**2) - (r_pole) * cos(radians(0.5 * (theta_pole)))"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "main_x",
+      "kind": "tube",
+      "repeat": {
+        "count": 2,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main_x",
+        "angle_deg": "180.0 * k"
+      },
+      "outer_radius": "r_main_x",
+      "wall": "t_main_x",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "rear",
+          "kind": "tube",
+          "position": {
+            "radius": "d_rear_x",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_rear_x",
+          "wall": "t_rear_x",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "wing_pos",
+          "kind": "tube",
+          "position": {
+            "radius": "d_wing_x",
+            "angle_deg": "parent_angle_deg + alpha_wing_x"
+          },
+          "outer_radius": "r_wing_x",
+          "wall": "t_wing_x",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "wing_neg",
+          "kind": "tube",
+          "position": {
+            "radius": "d_wing_x",
+            "angle_deg": "parent_angle_deg - alpha_wing_x"
+          },
+          "outer_radius": "r_wing_x",
+          "wall": "t_wing_x",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quad_pos",
+      "kind": "tube",
+      "repeat": {
+        "count": 2,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main_y",
+        "angle_deg": "180.0 * k + phi_y"
+      },
+      "outer_radius": "r_main_y",
+      "wall": "t_main_y",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "nest1",
+          "kind": "tube",
+          "position": {
+            "radius": "d_nest_y1",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_nest_y1",
+          "wall": "t_nest_y1",
+          "contacts": [
+            "parent"
+          ],
+          "children": [
+            {
+              "id": "nest2",
+              "kind": "tube",
+              "position": {
+                "radius": "d_nest_y2",
+                "angle_deg": "parent_angle_deg"
+              },
+              "outer_radius": "r_nest_y2",
+              "wall": "t_nest_y2",
+              "contacts": [
+                "parent"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quad_neg",
+      "kind": "tube",
+      "repeat": {
+        "count": 2,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main_y",
+        "angle_deg": "180.0 * k - phi_y"
+      },
+      "outer_radius": "r_main_y",
+      "wall": "t_main_y",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "nest1",
+          "kind": "tube",
+          "position": {
+            "radius": "d_nest_y1",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_nest_y1",
+          "wall": "t_nest_y1",
+          "contacts": [
+            "parent"
+          ],
+          "children": [
+            {
+              "id": "nest2",
+              "kind": "tube",
+              "position": {
+                "radius": "d_nest_y2",
+                "angle_deg": "parent_angle_deg"
+              },
+              "outer_radius": "r_nest_y2",
+              "wall": "t_nest_y2",
+              "contacts": [
+                "parent"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pole_rod",
+      "kind": "rod",
+      "repeat": {
+        "count": 2,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_pole",
+        "angle_deg": "180.0 * k + 90.0"
+      },
+      "radius": "r_pole",
+      "contacts": [
+        "jacket"
+      ]
+    }
+  ],
+  "constraints": [],
+  "best_parameters": {
+    "r_core_x": 16.0,
+    "r_main_x": 15.5,
+    "t_main_x": 1.3,
+    "theta_main_x": 34.0,
+    "r_rear_x": 4.8,
+    "t_rear_x": 1.22,
+    "theta_rear_x": 38.0,
+    "r_wing_x": 3.8,
+    "t_wing_x": 1.2,
+    "theta_wing_x": 38.0,
+    "alpha_wing_x": 84.0,
+    "r_main_y": 11.6,
+    "t_main_y": 1.16,
+    "theta_main_y": 36.0,
+    "phi_y": 56.0,
+    "r_nest_y1": 6.2,
+    "t_nest_y1": 1.18,
+    "theta_nest_y1": 38.0,
+    "r_nest_y2": 2.8,
+    "t_nest_y2": 1.16,
+    "r_pole": 5.5,
+    "theta_pole": 42.0
+  },
+  "campaign_state": {
+    "current_stage": "pending",
+    "bayesian_completed": false,
+    "adjoint_completed": false,
+    "bayesian_evaluations": 0,
+    "adjoint_iterations": 0
+  }
+}

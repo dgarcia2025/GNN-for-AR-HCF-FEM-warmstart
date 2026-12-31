@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "name": "Design 13: External Cantilever Quad Fortress AR-HCF",
+  "description": "C4v-symmetric cladding featuring 4 double-nested cardinal primary tubes each carrying two externally cantilevered satellite tubes fused to its outer wall, paired with 4 rod-loaded diagonal jacket tubes.",
+  "patent_novelty_rationale": "Introduces free-cantilevered external satellite capillaries fused exclusively to the outer walls of double-nested primary tubes (non-touching with the jacket and neighbors), distinct from both nodeless NANF/DNANF and conjoined-tube CTF patents.",
+  "min_core_radius": 11.0,
+  "min_clearance": 0.25,
+  "contact_angle_range": [
+    30.0,
+    100.0
+  ],
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core": {
+      "value": 18.0,
+      "bounds": [
+        12.5,
+        25.0
+      ],
+      "description": "Inscribed core radius (um)"
+    },
+    "r_main": {
+      "value": 15.2,
+      "bounds": [
+        11.0,
+        21.0
+      ],
+      "description": "Cardinal primary tube outer radius (um)"
+    },
+    "t_main": {
+      "value": 1.24,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Cardinal primary tube wall (um)"
+    },
+    "theta_main": {
+      "value": 34.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Cardinal primary tube glued angle on jacket (deg)"
+    },
+    "r_nest1": {
+      "value": 7.8,
+      "bounds": [
+        5.0,
+        12.5
+      ],
+      "description": "1st coaxial nested tube outer radius (um)"
+    },
+    "t_nest1": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "1st coaxial nested tube wall (um)"
+    },
+    "theta_nest1": {
+      "value": 36.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "1st nested glued angle on main (deg)"
+    },
+    "r_nest2": {
+      "value": 3.4,
+      "bounds": [
+        2.0,
+        6.2
+      ],
+      "description": "2nd coaxial nested tube outer radius (um)"
+    },
+    "t_nest2": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "2nd coaxial nested tube wall (um)"
+    },
+    "theta_nest2": {
+      "value": 40.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "2nd nested glued angle on nest1 (deg)"
+    },
+    "r_ext": {
+      "value": 3.2,
+      "bounds": [
+        2.0,
+        5.5
+      ],
+      "description": "Externally cantilevered wing tube outer radius (um)"
+    },
+    "t_ext": {
+      "value": 1.22,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Externally cantilevered wing tube wall (um)"
+    },
+    "theta_ext": {
+      "value": 36.0,
+      "bounds": [
+        30.0,
+        65.0
+      ],
+      "description": "External wing tube glued angle on main outer wall (deg)"
+    },
+    "phi_ext": {
+      "value": 114.0,
+      "bounds": [
+        88.0,
+        132.0
+      ],
+      "description": "External wing cantilever azimuth around main tube (deg)"
+    },
+    "r_diag": {
+      "value": 6.4,
+      "bounds": [
+        4.0,
+        10.5
+      ],
+      "description": "Diagonal auxiliary jacket tube outer radius (um)"
+    },
+    "t_diag": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Diagonal auxiliary tube wall (um)"
+    },
+    "theta_diag": {
+      "value": 36.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Diagonal auxiliary tube glued angle on jacket (deg)"
+    },
+    "r_drod": {
+      "value": 2.0,
+      "bounds": [
+        0.7,
+        4.2
+      ],
+      "description": "Solid rod nested inside diagonal tube (um)"
+    },
+    "theta_drod": {
+      "value": 42.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Diagonal internal rod glued angle (deg)"
+    }
+  },
+  "derived": {
+    "r_main_in": "r_main - t_main",
+    "r_nest1_in": "r_nest1 - t_nest1",
+    "r_diag_in": "r_diag - t_diag",
+    "r_ext_in": "r_ext - t_ext",
+    "d_main": "r_core + r_main",
+    "r_jacket": "sqrt((d_main)**2 + (r_main)**2 + 2.0 * (d_main) * (r_main) * cos(radians(0.5 * (theta_main))))",
+    "d_nest1": "sqrt((r_main_in)**2 - ((r_nest1) * sin(radians(0.5 * (theta_nest1))))**2) - (r_nest1) * cos(radians(0.5 * (theta_nest1)))",
+    "d_nest2": "sqrt((r_nest1_in)**2 - ((r_nest2) * sin(radians(0.5 * (theta_nest2))))**2) - (r_nest2) * cos(radians(0.5 * (theta_nest2)))",
+    "d_ext": "(r_ext) * cos(radians(0.5 * (theta_ext))) + sqrt((r_main)**2 - ((r_ext) * sin(radians(0.5 * (theta_ext))))**2)",
+    "d_diag": "sqrt((r_jacket)**2 - ((r_diag) * sin(radians(0.5 * (theta_diag))))**2) - (r_diag) * cos(radians(0.5 * (theta_diag)))",
+    "d_drod": "sqrt((r_diag_in)**2 - ((r_drod) * sin(radians(0.5 * (theta_drod))))**2) - (r_drod) * cos(radians(0.5 * (theta_drod)))"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "main",
+      "kind": "tube",
+      "repeat": {
+        "count": 4,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main",
+        "angle_deg": "90.0 * k"
+      },
+      "outer_radius": "r_main",
+      "wall": "t_main",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "nest1",
+          "kind": "tube",
+          "position": {
+            "radius": "d_nest1",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_nest1",
+          "wall": "t_nest1",
+          "contacts": [
+            "parent"
+          ],
+          "children": [
+            {
+              "id": "nest2",
+              "kind": "tube",
+              "position": {
+                "radius": "d_nest2",
+                "angle_deg": "parent_angle_deg"
+              },
+              "outer_radius": "r_nest2",
+              "wall": "t_nest2",
+              "contacts": [
+                "parent"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ext_pos",
+      "kind": "tube",
+      "repeat": {
+        "count": 4,
+        "index": "k"
+      },
+      "position": {
+        "x": "d_main * cos(radians(90.0 * k)) + d_ext * cos(radians(90.0 * k + phi_ext))",
+        "y": "d_main * sin(radians(90.0 * k)) + d_ext * sin(radians(90.0 * k + phi_ext))"
+      },
+      "outer_radius": "r_ext",
+      "wall": "t_ext",
+      "contacts": [
+        "main[*]"
+      ]
+    },
+    {
+      "id": "ext_neg",
+      "kind": "tube",
+      "repeat": {
+        "count": 4,
+        "index": "k"
+      },
+      "position": {
+        "x": "d_main * cos(radians(90.0 * k)) + d_ext * cos(radians(90.0 * k - phi_ext))",
+        "y": "d_main * sin(radians(90.0 * k)) + d_ext * sin(radians(90.0 * k - phi_ext))"
+      },
+      "outer_radius": "r_ext",
+      "wall": "t_ext",
+      "contacts": [
+        "main[*]"
+      ]
+    },
+    {
+      "id": "diag",
+      "kind": "tube",
+      "repeat": {
+        "count": 4,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_diag",
+        "angle_deg": "90.0 * k + 45.0"
+      },
+      "outer_radius": "r_diag",
+      "wall": "t_diag",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "drod",
+          "kind": "rod",
+          "position": {
+            "radius": "d_drod",
+            "angle_deg": "parent_angle_deg"
+          },
+          "radius": "r_drod",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "expression": "d_ext > r_main + r_ext_in + 0.15 and d_ext > r_main_in + r_ext + 0.15",
+      "message": "External wing fusion must not breach main or wing tube air bores"
+    }
+  ],
+  "best_parameters": {
+    "r_core": 14.67283169352122,
+    "r_main": 17.89185548894106,
+    "t_main": 1.1066032118286744,
+    "theta_main": 30.0,
+    "r_nest1": 12.5,
+    "t_nest1": 1.1067691849503114,
+    "theta_nest1": 47.60973177176561,
+    "r_nest2": 5.652674171139239,
+    "t_nest2": 1.30415627436887,
+    "theta_nest2": 51.987887422740016,
+    "r_ext": 4.125288115906184,
+    "t_ext": 1.3920055596393572,
+    "theta_ext": 30.150345488656235,
+    "phi_ext": 88.0,
+    "r_diag": 4.021368847546347,
+    "t_diag": 1.2517274130548182,
+    "theta_diag": 62.62847520840518,
+    "r_drod": 0.7,
+    "theta_drod": 48.049286130949454
+  },
+  "campaign_state": {
+    "current_stage": "complete",
+    "bayesian_completed": true,
+    "adjoint_completed": true,
+    "bayesian_evaluations": 964,
+    "adjoint_iterations": 22,
+    "loss_metric": "total_loss",
+    "bayesian_started_at": 1798081183.2906299,
+    "bayesian_target_hours": 72.0,
+    "updated_at_utc": "2026-12-28T03:38:22.963415+00:00",
+    "bayesian_elapsed_seconds": 259200.4,
+    "best_bayesian_objective": 0.06685005448283639,
+    "best_bayesian_cl_fm": 0.008609611148694456,
+    "best_cl_fm": 0.0262814375465854,
+    "best_bayesian_total_loss_fm": 0.06685005448283639,
+    "best_total_loss_fm": 0.08368720881213833,
+    "best_ssl_fm": 0.04202304647181776,
+    "best_mbl_fm": 0.015382724793735163,
+    "best_f_fm": 494.3719122721105,
+    "best_a_eff_fm": 389.6806212136744,
+    "adjoint_started_at": 1798341820.6794913,
+    "adjoint_target_hours": 24.0,
+    "best_adjoint_objective": -3.379561738498968,
+    "best_cl_hom": 16.783398443016523,
+    "best_homer": 638.6027557764661,
+    "best_total_loss_hom": 16.918185690178927,
+    "adjoint_elapsed_seconds": 86709.81,
+    "adjoint_current_parameters": {
+      "r_core": 14.67283169352122,
+      "r_main": 17.89185548894106,
+      "t_main": 1.1066032118286744,
+      "theta_main": 30.0,
+      "r_nest1": 12.5,
+      "t_nest1": 1.1067691849503114,
+      "theta_nest1": 47.60973177176561,
+      "r_nest2": 5.652674171139239,
+      "t_nest2": 1.30415627436887,
+      "theta_nest2": 51.987887422740016,
+      "r_ext": 4.125288115906184,
+      "t_ext": 1.3920055596393572,
+      "theta_ext": 30.150345488656235,
+      "phi_ext": 88.0,
+      "r_diag": 4.021368847546347,
+      "t_diag": 1.2517274130548182,
+      "theta_diag": 62.62847520840518,
+      "r_drod": 0.7,
+      "theta_drod": 48.049286130949454
+    },
+    "modal_analysis_completed": true,
+    "modal_analysis_completed_at_utc": "2026-12-28T15:27:00.337703+00:00"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "name": "Design 15: Pentagonal Fractal Binary-Branch Nested AR-HCF",
+  "description": "5-fold fractal branching cladding where each primary tube contains a large nested tube that bifurcates internally into twin-ear sub-nested tubes (1->1->2 tree), flanked by internal solid rods and interleaved with nested interstitial jacket tubes.",
+  "patent_novelty_rationale": "Replaces linear coaxial DNANF chains (1->1->1) with a 1->1->2 binary-branching sub-nested V-pair inside each primary nested capillary, combined with flank rods and nested interstitial capillaries.",
+  "min_core_radius": 11.0,
+  "min_clearance": 0.25,
+  "contact_angle_range": [
+    30.0,
+    100.0
+  ],
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core": {
+      "value": 17.5,
+      "bounds": [
+        12.0,
+        24.0
+      ],
+      "description": "Inscribed core radius (um)"
+    },
+    "r_main": {
+      "value": 17.5,
+      "bounds": [
+        12.5,
+        24.0
+      ],
+      "description": "Primary tube outer radius (um)"
+    },
+    "t_main": {
+      "value": 1.24,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Primary tube wall (um)"
+    },
+    "theta_main": {
+      "value": 34.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Primary tube glued angle on jacket (deg)"
+    },
+    "r_nest1": {
+      "value": 10.5,
+      "bounds": [
+        7.2,
+        15.0
+      ],
+      "description": "Large 1st nested tube outer radius (um)"
+    },
+    "t_nest1": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Large 1st nested tube wall (um)"
+    },
+    "theta_nest1": {
+      "value": 36.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "1st nested glued angle on main (deg)"
+    },
+    "r_sub": {
+      "value": 3.2,
+      "bounds": [
+        2.0,
+        5.2
+      ],
+      "description": "Twin-ear sub-nested tube outer radius inside nest1 (um)"
+    },
+    "t_sub": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Twin-ear sub-nested tube wall (um)"
+    },
+    "theta_sub": {
+      "value": 40.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Sub-nested twin-ear glued angle on nest1 (deg)"
+    },
+    "alpha_sub": {
+      "value": 58.0,
+      "bounds": [
+        30.0,
+        110.0
+      ],
+      "description": "Twin-ear sub-nested half-angle inside nest1 (deg)"
+    },
+    "r_frod": {
+      "value": 2.0,
+      "bounds": [
+        0.7,
+        4.0
+      ],
+      "description": "Primary internal flank solid rod radius (um)"
+    },
+    "theta_frod": {
+      "value": 42.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Flank rod glued angle on main (deg)"
+    },
+    "alpha_flank": {
+      "value": 122.0,
+      "bounds": [
+        92.0,
+        152.0
+      ],
+      "description": "Flank rod azimuth offset inside main (deg)"
+    },
+    "r_inter": {
+      "value": 5.6,
+      "bounds": [
+        3.6,
+        8.8
+      ],
+      "description": "Interstitial jacket tube outer radius (um)"
+    },
+    "t_inter": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Interstitial jacket tube wall (um)"
+    },
+    "theta_inter": {
+      "value": 36.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Interstitial tube glued angle on jacket (deg)"
+    },
+    "r_inest": {
+      "value": 2.4,
+      "bounds": [
+        2.0,
+        4.2
+      ],
+      "description": "Nested tube inside interstitial tube (um)"
+    },
+    "t_inest": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Interstitial nested tube wall (um)"
+    },
+    "theta_inest": {
+      "value": 42.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Interstitial nested glued angle (deg)"
+    }
+  },
+  "derived": {
+    "r_main_in": "r_main - t_main",
+    "r_nest1_in": "r_nest1 - t_nest1",
+    "r_inter_in": "r_inter - t_inter",
+    "d_main": "r_core + r_main",
+    "r_jacket": "sqrt((d_main)**2 + (r_main)**2 + 2.0 * (d_main) * (r_main) * cos(radians(0.5 * (theta_main))))",
+    "d_nest1": "sqrt((r_main_in)**2 - ((r_nest1) * sin(radians(0.5 * (theta_nest1))))**2) - (r_nest1) * cos(radians(0.5 * (theta_nest1)))",
+    "d_sub": "sqrt((r_nest1_in)**2 - ((r_sub) * sin(radians(0.5 * (theta_sub))))**2) - (r_sub) * cos(radians(0.5 * (theta_sub)))",
+    "d_frod": "sqrt((r_main_in)**2 - ((r_frod) * sin(radians(0.5 * (theta_frod))))**2) - (r_frod) * cos(radians(0.5 * (theta_frod)))",
+    "d_inter": "sqrt((r_jacket)**2 - ((r_inter) * sin(radians(0.5 * (theta_inter))))**2) - (r_inter) * cos(radians(0.5 * (theta_inter)))",
+    "d_inest": "sqrt((r_inter_in)**2 - ((r_inest) * sin(radians(0.5 * (theta_inest))))**2) - (r_inest) * cos(radians(0.5 * (theta_inest)))"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "main",
+      "kind": "tube",
+      "repeat": {
+        "count": 5,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main",
+        "angle_deg": "72.0 * k"
+      },
+      "outer_radius": "r_main",
+      "wall": "t_main",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "nest1",
+          "kind": "tube",
+          "position": {
+            "radius": "d_nest1",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_nest1",
+          "wall": "t_nest1",
+          "contacts": [
+            "parent"
+          ],
+          "children": [
+            {
+              "id": "sub_pos",
+              "kind": "tube",
+              "position": {
+                "radius": "d_sub",
+                "angle_deg": "parent_angle_deg + alpha_sub"
+              },
+              "outer_radius": "r_sub",
+              "wall": "t_sub",
+              "contacts": [
+                "parent"
+              ]
+            },
+            {
+              "id": "sub_neg",
+              "kind": "tube",
+              "position": {
+                "radius": "d_sub",
+                "angle_deg": "parent_angle_deg - alpha_sub"
+              },
+              "outer_radius": "r_sub",
+              "wall": "t_sub",
+              "contacts": [
+                "parent"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "frod_pos",
+          "kind": "rod",
+          "position": {
+            "radius": "d_frod",
+            "angle_deg": "parent_angle_deg + alpha_flank"
+          },
+          "radius": "r_frod",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "frod_neg",
+          "kind": "rod",
+          "position": {
+            "radius": "d_frod",
+            "angle_deg": "parent_angle_deg - alpha_flank"
+          },
+          "radius": "r_frod",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inter",
+      "kind": "tube",
+      "repeat": {
+        "count": 5,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_inter",
+        "angle_deg": "72.0 * k + 36.0"
+      },
+      "outer_radius": "r_inter",
+      "wall": "t_inter",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "inest",
+          "kind": "tube",
+          "position": {
+            "radius": "d_inest",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_inest",
+          "wall": "t_inest",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    }
+  ],
+  "constraints": [],
+  "best_parameters": {
+    "r_core": 17.5,
+    "r_main": 17.5,
+    "t_main": 1.24,
+    "theta_main": 34.0,
+    "r_nest1": 10.5,
+    "t_nest1": 1.2,
+    "theta_nest1": 36.0,
+    "r_sub": 3.2,
+    "t_sub": 1.18,
+    "theta_sub": 40.0,
+    "alpha_sub": 58.0,
+    "r_frod": 2.0,
+    "theta_frod": 42.0,
+    "alpha_flank": 122.0,
+    "r_inter": 5.6,
+    "t_inter": 1.2,
+    "theta_inter": 36.0,
+    "r_inest": 2.4,
+    "t_inest": 1.18,
+    "theta_inest": 42.0
+  },
+  "campaign_state": {
+    "current_stage": "pending",
+    "bayesian_completed": false,
+    "adjoint_completed": false,
+    "bayesian_evaluations": 0,
+    "adjoint_iterations": 0
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "name": "Design 03: Hexagonal D3h Alternating Single-Twin Nested AR-HCF",
+  "description": "D3h-symmetric 6-tube cladding alternating between 3 primary tubes with a single rear nested tube and 3 primary tubes with V-angled twin-ear nested tubes.",
+  "patent_novelty_rationale": "Alternates the internal nesting topology (1 rear tube vs. 2 V-angled ear tubes) across adjacent sectors in a D3h-symmetric 6-tube ring, detuning inter-tube cladding mode coupling while maintaining zero fundamental birefringence.",
+  "min_core_radius": 11.0,
+  "min_clearance": 0.25,
+  "contact_angle_range": [
+    30.0,
+    100.0
+  ],
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core": {
+      "value": 17.5,
+      "bounds": [
+        16.0,
+        30.0
+      ],
+      "description": "Inscribed core radius (um)"
+    },
+    "r_main": {
+      "value": 12.5,
+      "bounds": [
+        7.5,
+        18.0
+      ],
+      "description": "Primary tube outer radius (um)"
+    },
+    "t_main_a": {
+      "value": 1.22,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Sector-A primary wall thickness (um)"
+    },
+    "t_main_b": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Sector-B primary wall thickness (um)"
+    },
+    "theta_main": {
+      "value": 30.0,
+      "bounds": [
+        30.0,
+        100.0
+      ],
+      "description": "Primary tube glued angle on jacket (deg)"
+    },
+    "r_rear_a": {
+      "value": 5.8,
+      "bounds": [
+        2.2,
+        10.5
+      ],
+      "description": "Sector-A rear nested outer radius (um)"
+    },
+    "t_rear_a": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Sector-A rear nested wall thickness (um)"
+    },
+    "theta_rear_a": {
+      "value": 35.0,
+      "bounds": [
+        30.0,
+        100.0
+      ],
+      "description": "Sector-A rear nested glued angle on parent (deg)"
+    },
+    "r_ear_b": {
+      "value": 4.1,
+      "bounds": [
+        2.0,
+        7.5
+      ],
+      "description": "Sector-B twin-ear outer radius (um)"
+    },
+    "t_ear_b": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Sector-B twin-ear wall thickness (um)"
+    },
+    "theta_ear_b": {
+      "value": 35.0,
+      "bounds": [
+        30.0,
+        100.0
+      ],
+      "description": "Sector-B twin-ear glued angle on parent (deg)"
+    },
+    "alpha_ear_b": {
+      "value": 55.0,
+      "bounds": [
+        22.0,
+        115.0
+      ],
+      "description": "Sector-B twin-ear angle (deg)"
+    }
+  },
+  "derived": {
+    "r_main_in_a": "r_main - t_main_a",
+    "r_main_in_b": "r_main - t_main_b",
+    "d_main": "r_core + r_main",
+    "r_jacket": "sqrt(d_main**2 + r_main**2 + 2.0 * d_main * r_main * cos(radians(0.5 * theta_main)))",
+    "d_rear_a": "sqrt(r_main_in_a**2 - (r_rear_a * sin(radians(0.5 * theta_rear_a)))**2) - r_rear_a * cos(radians(0.5 * theta_rear_a))",
+    "d_ear_b": "sqrt(r_main_in_b**2 - (r_ear_b * sin(radians(0.5 * theta_ear_b)))**2) - r_ear_b * cos(radians(0.5 * theta_ear_b))"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "main_a",
+      "kind": "tube",
+      "repeat": {
+        "count": 3,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main",
+        "angle_deg": "120.0 * k"
+      },
+      "outer_radius": "r_main",
+      "wall": "t_main_a",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "rear",
+          "kind": "tube",
+          "position": {
+            "radius": "d_rear_a",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_rear_a",
+          "wall": "t_rear_a",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "main_b",
+      "kind": "tube",
+      "repeat": {
+        "count": 3,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main",
+        "angle_deg": "120.0 * k + 60.0"
+      },
+      "outer_radius": "r_main",
+      "wall": "t_main_b",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "ear_pos",
+          "kind": "tube",
+          "position": {
+            "radius": "d_ear_b",
+            "angle_deg": "parent_angle_deg + alpha_ear_b"
+          },
+          "outer_radius": "r_ear_b",
+          "wall": "t_ear_b",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "ear_neg",
+          "kind": "tube",
+          "position": {
+            "radius": "d_ear_b",
+            "angle_deg": "parent_angle_deg - alpha_ear_b"
+          },
+          "outer_radius": "r_ear_b",
+          "wall": "t_ear_b",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    }
+  ],
+  "constraints": [],
+  "best_parameters": {
+    "r_core": 20.729976838939,
+    "r_main": 16.469391638275912,
+    "t_main_a": 1.235380215770731,
+    "t_main_b": 1.3960577347324292,
+    "theta_main": 30.006075906734367,
+    "r_rear_a": 7.083043932508265,
+    "t_rear_a": 1.1000000352016719,
+    "theta_rear_a": 30.009749550107543,
+    "r_ear_b": 6.398695195915897,
+    "t_ear_b": 1.1530213888985184,
+    "theta_ear_b": 30.003350361724113,
+    "alpha_ear_b": 75.84335132872704
+  },
+  "campaign_state": {
+    "current_stage": "complete",
+    "bayesian_completed": true,
+    "adjoint_completed": true,
+    "bayesian_evaluations": 1246,
+    "adjoint_iterations": 16,
+    "bayesian_started_at": 1794312066.9264941,
+    "bayesian_target_hours": 72.0,
+    "updated_at_utc": "2026-11-14T16:07:32.938704+00:00",
+    "bayesian_elapsed_seconds": 259238.08,
+    "best_bayesian_cl_fm": 0.04636991406340566,
+    "best_cl_fm": 0.04580671204678495,
+    "adjoint_started_at": 1794577300.9730535,
+    "adjoint_target_hours": 24.0,
+    "best_adjoint_objective": -2.6595271169991643,
+    "best_cl_hom": 0.9580437818950123,
+    "best_homer": 20.914921396595954,
+    "adjoint_elapsed_seconds": 86529.41,
+    "adjoint_current_parameters": {
+      "r_core": 20.729976838939,
+      "r_main": 16.469391638275912,
+      "t_main_a": 1.235380215770731,
+      "t_main_b": 1.3960577347324292,
+      "theta_main": 30.006075906734367,
+      "r_rear_a": 7.083043932508265,
+      "t_rear_a": 1.1000000352016719,
+      "theta_rear_a": 30.009749550107543,
+      "r_ear_b": 6.398695195915897,
+      "t_ear_b": 1.1530213888985184,
+      "theta_ear_b": 30.003350361724113,
+      "alpha_ear_b": 75.84335132872704
+    }
+  }
+}

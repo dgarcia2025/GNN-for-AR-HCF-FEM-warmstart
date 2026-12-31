@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "name": "Design 14: Prime Heptagonal Cathedral Vault AR-HCF",
+  "description": "Prime 7-fold cladding where each primary capillary houses a 5-element cathedral cluster (rod-loaded rear nested tube + twin wing tubes + twin core-flank solid rods), interleaved with 7 rod-loaded interstitial jacket capillaries.",
+  "patent_novelty_rationale": "Uses prime C7v symmetry with a 5-element multi-tier internal tube-and-rod vault inside each primary tube plus rod-loaded interstitial capillaries, distinct from all patented symmetric NANF/DNANF topologies.",
+  "min_core_radius": 11.0,
+  "min_clearance": 0.25,
+  "contact_angle_range": [
+    30.0,
+    100.0
+  ],
+  "tube_thickness_range": [
+    1.1,
+    1.4
+  ],
+  "parameters": {
+    "r_core": {
+      "value": 20.0,
+      "bounds": [
+        14.0,
+        27.0
+      ],
+      "description": "Inscribed core radius (um)"
+    },
+    "r_main": {
+      "value": 12.2,
+      "bounds": [
+        9.0,
+        16.5
+      ],
+      "description": "Primary cathedral tube outer radius (um)"
+    },
+    "t_main": {
+      "value": 1.22,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Primary cathedral tube wall (um)"
+    },
+    "theta_main": {
+      "value": 34.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Primary tube glued angle on jacket (deg)"
+    },
+    "r_rear": {
+      "value": 4.4,
+      "bounds": [
+        2.5,
+        7.2
+      ],
+      "description": "Rear nested tube outer radius (um)"
+    },
+    "t_rear": {
+      "value": 1.2,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Rear nested tube wall (um)"
+    },
+    "theta_rear": {
+      "value": 38.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Rear nested glued angle on main (deg)"
+    },
+    "r_crod": {
+      "value": 1.3,
+      "bounds": [
+        0.7,
+        2.6
+      ],
+      "description": "Solid rod nested inside rear tube (um)"
+    },
+    "theta_crod": {
+      "value": 44.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Core rod glued angle inside rear tube (deg)"
+    },
+    "r_wing": {
+      "value": 2.8,
+      "bounds": [
+        2.0,
+        4.8
+      ],
+      "description": "Lateral wing nested tube outer radius (um)"
+    },
+    "t_wing": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Lateral wing nested tube wall (um)"
+    },
+    "theta_wing": {
+      "value": 40.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Lateral wing glued angle on main (deg)"
+    },
+    "alpha_wing": {
+      "value": 86.0,
+      "bounds": [
+        62.0,
+        118.0
+      ],
+      "description": "Lateral wing azimuth offset (deg)"
+    },
+    "r_frod": {
+      "value": 1.2,
+      "bounds": [
+        0.7,
+        2.6
+      ],
+      "description": "Front-flank internal solid rod radius (um)"
+    },
+    "theta_frod": {
+      "value": 44.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Front-flank solid rod glued angle on main (deg)"
+    },
+    "alpha_frod": {
+      "value": 142.0,
+      "bounds": [
+        122.0,
+        162.0
+      ],
+      "description": "Front-flank rod azimuth offset toward core (deg)"
+    },
+    "r_inter": {
+      "value": 3.2,
+      "bounds": [
+        2.0,
+        5.5
+      ],
+      "description": "Interstitial jacket tube outer radius (um)"
+    },
+    "t_inter": {
+      "value": 1.18,
+      "bounds": [
+        1.1,
+        1.4
+      ],
+      "description": "Interstitial jacket tube wall (um)"
+    },
+    "theta_inter": {
+      "value": 40.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Interstitial tube glued angle on jacket (deg)"
+    },
+    "r_irod": {
+      "value": 0.95,
+      "bounds": [
+        0.7,
+        1.8
+      ],
+      "description": "Micro-rod nested inside interstitial tube (um)"
+    },
+    "theta_irod": {
+      "value": 46.0,
+      "bounds": [
+        30.0,
+        95.0
+      ],
+      "description": "Interstitial micro-rod glued angle (deg)"
+    }
+  },
+  "derived": {
+    "r_main_in": "r_main - t_main",
+    "r_rear_in": "r_rear - t_rear",
+    "r_inter_in": "r_inter - t_inter",
+    "d_main": "r_core + r_main",
+    "r_jacket": "sqrt((d_main)**2 + (r_main)**2 + 2.0 * (d_main) * (r_main) * cos(radians(0.5 * (theta_main))))",
+    "d_rear": "sqrt((r_main_in)**2 - ((r_rear) * sin(radians(0.5 * (theta_rear))))**2) - (r_rear) * cos(radians(0.5 * (theta_rear)))",
+    "d_crod": "sqrt((r_rear_in)**2 - ((r_crod) * sin(radians(0.5 * (theta_crod))))**2) - (r_crod) * cos(radians(0.5 * (theta_crod)))",
+    "d_wing": "sqrt((r_main_in)**2 - ((r_wing) * sin(radians(0.5 * (theta_wing))))**2) - (r_wing) * cos(radians(0.5 * (theta_wing)))",
+    "d_frod": "sqrt((r_main_in)**2 - ((r_frod) * sin(radians(0.5 * (theta_frod))))**2) - (r_frod) * cos(radians(0.5 * (theta_frod)))",
+    "d_inter": "sqrt((r_jacket)**2 - ((r_inter) * sin(radians(0.5 * (theta_inter))))**2) - (r_inter) * cos(radians(0.5 * (theta_inter)))",
+    "d_irod": "sqrt((r_inter_in)**2 - ((r_irod) * sin(radians(0.5 * (theta_irod))))**2) - (r_irod) * cos(radians(0.5 * (theta_irod)))"
+  },
+  "jacket": {
+    "inner_radius": "r_jacket",
+    "silica_thickness": 4.0,
+    "pml_thickness": 3.5
+  },
+  "components": [
+    {
+      "id": "main",
+      "kind": "tube",
+      "repeat": {
+        "count": 7,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_main",
+        "angle_deg": "(360.0 / 7.0) * k"
+      },
+      "outer_radius": "r_main",
+      "wall": "t_main",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "rear",
+          "kind": "tube",
+          "position": {
+            "radius": "d_rear",
+            "angle_deg": "parent_angle_deg"
+          },
+          "outer_radius": "r_rear",
+          "wall": "t_rear",
+          "contacts": [
+            "parent"
+          ],
+          "children": [
+            {
+              "id": "crod",
+              "kind": "rod",
+              "position": {
+                "radius": "d_crod",
+                "angle_deg": "parent_angle_deg"
+              },
+              "radius": "r_crod",
+              "contacts": [
+                "parent"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wing_pos",
+          "kind": "tube",
+          "position": {
+            "radius": "d_wing",
+            "angle_deg": "parent_angle_deg + alpha_wing"
+          },
+          "outer_radius": "r_wing",
+          "wall": "t_wing",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "wing_neg",
+          "kind": "tube",
+          "position": {
+            "radius": "d_wing",
+            "angle_deg": "parent_angle_deg - alpha_wing"
+          },
+          "outer_radius": "r_wing",
+          "wall": "t_wing",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "frod_pos",
+          "kind": "rod",
+          "position": {
+            "radius": "d_frod",
+            "angle_deg": "parent_angle_deg + alpha_frod"
+          },
+          "radius": "r_frod",
+          "contacts": [
+            "parent"
+          ]
+        },
+        {
+          "id": "frod_neg",
+          "kind": "rod",
+          "position": {
+            "radius": "d_frod",
+            "angle_deg": "parent_angle_deg - alpha_frod"
+          },
+          "radius": "r_frod",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inter",
+      "kind": "tube",
+      "repeat": {
+        "count": 7,
+        "index": "k"
+      },
+      "position": {
+        "radius": "d_inter",
+        "angle_deg": "(360.0 / 7.0) * (k + 0.5)"
+      },
+      "outer_radius": "r_inter",
+      "wall": "t_inter",
+      "contacts": [
+        "jacket"
+      ],
+      "children": [
+        {
+          "id": "irod",
+          "kind": "rod",
+          "position": {
+            "radius": "d_irod",
+            "angle_deg": "parent_angle_deg"
+          },
+          "radius": "r_irod",
+          "contacts": [
+            "parent"
+          ]
+        }
+      ]
+    }
+  ],
+  "constraints": [],
+  "best_parameters": {
+    "r_core": 22.344118725682833,
+    "r_main": 16.496842977790642,
+    "t_main": 1.1867393226211036,
+    "theta_main": 31.488225677264104,
+    "r_rear": 5.8584900027465,
+    "t_rear": 1.3709641881246366,
+    "theta_rear": 54.39118403226079,
+    "r_crod": 2.368228110380643,
+    "theta_crod": 51.41216110425856,
+    "r_wing": 4.79965816849949,
+    "t_wing": 1.216764685562201,
+    "theta_wing": 30.032960170509376,
+    "alpha_wing": 101.04370793531982,
+    "r_frod": 0.8357468564938749,
+    "theta_frod": 62.88265024690124,
+    "alpha_frod": 122.24330606933376,
+    "r_inter": 2.2441310119411133,
+    "t_inter": 1.119979305129717,
+    "theta_inter": 83.12354730724763,
+    "r_irod": 0.7101422473374628,
+    "theta_irod": 59.30357121674098
+  },
+  "campaign_state": {
+    "current_stage": "adjoint",
+    "bayesian_completed": true,
+    "adjoint_completed": false,
+    "bayesian_evaluations": 949,
+    "adjoint_iterations": 5,
+    "loss_metric": "total_loss",
+    "bayesian_started_at": 1798429225.2460992,
+    "bayesian_target_hours": 72.0,
+    "updated_at_utc": "2026-12-31T17:06:48.823437+00:00",
+    "bayesian_elapsed_seconds": 259200.2,
+    "best_bayesian_objective": 1.714413505489803,
+    "best_bayesian_cl_fm": 1.2991124664328813,
+    "best_cl_fm": 1.1556790747189107,
+    "best_bayesian_total_loss_fm": 1.714413505489803,
+    "best_total_loss_fm": 1.5702983818086207,
+    "best_ssl_fm": 0.014534168434218765,
+    "best_mbl_fm": 0.4000851386554911,
+    "best_f_fm": 147.7979107036124,
+    "best_a_eff_fm": 835.7887406558974,
+    "adjoint_started_at": 1798690117.5081336,
+    "adjoint_target_hours": 24.0,
+    "best_adjoint_objective": 2415.060364415284,
+    "best_cl_hom": 9.853443384956458,
+    "best_homer": 8.526106944830731,
+    "best_total_loss_hom": 10.279526873457382,
+    "adjoint_elapsed_seconds": 45453.53,
+    "adjoint_current_parameters": {
+      "r_core": 22.344118725682833,
+      "r_main": 16.496842977790642,
+      "t_main": 1.1867393226211036,
+      "theta_main": 31.488225677264104,
+      "r_rear": 5.8584900027465,
+      "t_rear": 1.3709641881246366,
+      "theta_rear": 54.39118403226079,
+      "r_crod": 2.368228110380643,
+      "theta_crod": 51.41216110425856,
+      "r_wing": 4.79965816849949,
+      "t_wing": 1.216764685562201,
+      "theta_wing": 30.032960170509376,
+      "alpha_wing": 101.04370793531982,
+      "r_frod": 0.8357468564938749,
+      "theta_frod": 62.88265024690124,
+      "alpha_frod": 122.24330606933376,
+      "r_inter": 2.2441310119411133,
+      "t_inter": 1.119979305129717,
+      "theta_inter": 83.12354730724763,
+      "r_irod": 0.7101422473374628,
+      "theta_irod": 59.30357121674098
+    }
+  }
+}
